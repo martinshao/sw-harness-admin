@@ -1,6 +1,47 @@
 # 项目知识索引
 
-当前仅建立知识分类，正文待后续阶段补充。
+## Phase 0 工程设计基线
+
+基线编号：**P0-DESIGN-001 / v0.1**，整理日期：2026-12-11。九项正式工程设计资产已落盘，状态为**待人工评审、待技术验证**，不是已验收的产品或运行成果。负责人待指定；下一接收角色为项目负责人及 Phase 1 工程实施者。
+
+输入为 [Phase 0 设计初稿](../ref/SaaS-Hub-Phase-0.md)；各交付物头部记录输入文件 SHA-256，原文保留不改。当前导航及各主题文档为后续维护入口，不继续以参考归档作为独立演进的第二套规范。
+
+| 编号 | 交付物 / 权威入口 | 来源章节 | 下游用途 |
+| --- | --- | --- | --- |
+| DEL-001 | [Product PRD](product/prd.md) | 二、三、十四 | 功能编号、字段、范围和 NFR |
+| DEL-002 | [Domain Design](domain/domain-design.md) | 四 | 实体、关系、BR 和状态机 |
+| DEL-003 | [UI Design Specification](design/ui-specification.md) | 五 | 路由、原型、交互状态 |
+| DEL-004 | [Frontend Architecture](architecture/frontend-architecture.md) | 六—八 | 技术栈、分层、状态、数据流 |
+| DEL-005 | [ADR Collection](architecture/adr/README.md) | 六 | ADR-001—012 的决策及代价 |
+| DEL-006 | [Component Design](components/component-design.md) | 十一 | 公共表格、表单等组件接口 |
+| DEL-007 | [API & Mock Design](architecture/api-mock-design.md) | 九、十 | 13 个 API、DTO、错误与 Mock |
+| DEL-008 | [Engineering Standards](engineering/standards.md) | 七、十二 | ARCH、TS、REACT、门禁、DoD |
+| DEL-009 | [Feature Specifications](../specs/README.md) | 三、十三 | 两个模块规格、验收及全部 P0 追踪 |
+
+九项是逻辑交付物，不要求机械地限制为九个文件：DEL-009 拆为规格索引及两个模块各三份文档。STATE 约束在前端架构中维护，ARCH 约束仅在工程标准中维护；业务规则引用 BR 编号，验收条件引用 AC 编号。减少重复维护，变更需同步受影响引用。
+
+## 整理时的决策与未决事项
+
+- 保留原需求、14 项 BR、12 项 ADR、10 项 ARCH、10 项 STATE 和原始 AC / E2E / MOCK / GATE 编号。
+- 补齐 CUS-001—009 与 PLN-001—009 的 P0 追踪；新增验收、组件接口细节、ADR 替代方案及 API 细节标为本轮整理补充，待评审，不冒充原文已确认内容。
+- MVP V1.0 为范围阶段名称，v0.1.0 为初始发布版本；未修改当前包版本或发布产品。
+- 订阅及其关联删除校验留待 V1.1；预留订阅状态枚举、到期与变更策略待 SPEC-003 设计。
+- [OpenAPI 文件](../contracts/openapi.yaml) 仍是占位。本轮没有生成或验证机器可读契约，后续 Phase 2 落地后成为协议唯一来源；DEL-007 是当前设计输入。
+- 依赖与 Node / pnpm 精确版本、库兼容性、运行性能、CI、架构检测和跨 Agent 执行均未验证。Phase 1 先建设基础工程，不直接越过契约阶段实现 CRUD。
+
+## 文档交付检查与 Phase 0 退出条件
+
+本轮只进行本地文档检查：相对文件链接可达、九项入口齐全、编号保留、P0 追踪覆盖及输入指纹一致性。检查结果在本轮交付回复中报告；不将其等同于功能测试通过。
+
+- [x] 九项资产落盘并建立索引。
+- [x] 补齐两个模块全部 P0 的需求—验收—计划测试追踪。
+- [ ] 项目负责人完成设计评审并确认新增细节。
+- [ ] Phase 1 确认工具版本与工程可行性。
+- [ ] Phase 2 编写并验证 OpenAPI 契约，消除设计与协议差异。
+
+文档整理完成不等于原文第十六节的全部退出条件已通过，不在本轮自动批准基线或开启实现。
+
+## 按领域浏览
 
 | 目录 | 内容 |
 | --- | --- |
@@ -9,6 +50,7 @@
 | [架构](architecture/) | 技术选型、分层设计与 ADR |
 | [工程](engineering/) | 开发、测试、契约、Mock 与交付规范 |
 | [组件](components/) | 公共表格、表单及复用指南 |
+| [交互](design/) | 页面原型、信息架构及交互规格 |
 
 - [项目说明](../README.md)
 - [Harness 说明](../HARNESS.md)
