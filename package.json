@@ -1,0 +1,6 @@
+{
+  "name": "saas-hub",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SaaS Hub 管理后台与共享 Harness 工程骨架"
+}
