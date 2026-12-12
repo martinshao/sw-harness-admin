@@ -68,56 +68,56 @@ erDiagram
 
 ### Customer Entity
 
-| 属性 | 数据类型 | 业务含义 |
-|---|---|---|
-| id | UUID | 客户唯一标识 |
-| name | string | 企业名称 |
-| contactName | string | 联系人姓名 |
-| email | string | 联系邮箱 |
-| phone | string / optional | 联系电话 |
-| status | CustomerStatus | 当前客户状态 |
-| remark | string / optional | 运营备注 |
-| createdAt | ISO 8601 | 创建时间 |
-| updatedAt | ISO 8601 | 更新时间 |
+| 属性        | 数据类型          | 业务含义     |
+| ----------- | ----------------- | ------------ |
+| id          | UUID              | 客户唯一标识 |
+| name        | string            | 企业名称     |
+| contactName | string            | 联系人姓名   |
+| email       | string            | 联系邮箱     |
+| phone       | string / optional | 联系电话     |
+| status      | CustomerStatus    | 当前客户状态 |
+| remark      | string / optional | 运营备注     |
+| createdAt   | ISO 8601          | 创建时间     |
+| updatedAt   | ISO 8601          | 更新时间     |
 
 ### Plan Entity
 
-| 属性 | 数据类型 | 业务含义 |
-|---|---|---|
-| id | UUID | 套餐唯一标识 |
-| name | string | 套餐名称 |
-| description | string / optional | 套餐描述 |
-| priceMinor | integer | 最小货币单位价格 |
-| currency | USD | 货币类型 |
-| billingCycle | BillingCycle | 计费周期 |
-| features | string[] | 套餐权益列表 |
-| status | PlanStatus | 套餐生命周期状态 |
-| createdAt | ISO 8601 | 创建时间 |
-| updatedAt | ISO 8601 | 更新时间 |
+| 属性         | 数据类型          | 业务含义         |
+| ------------ | ----------------- | ---------------- |
+| id           | UUID              | 套餐唯一标识     |
+| name         | string            | 套餐名称         |
+| description  | string / optional | 套餐描述         |
+| priceMinor   | integer           | 最小货币单位价格 |
+| currency     | USD               | 货币类型         |
+| billingCycle | BillingCycle      | 计费周期         |
+| features     | string[]          | 套餐权益列表     |
+| status       | PlanStatus        | 套餐生命周期状态 |
+| createdAt    | ISO 8601          | 创建时间         |
+| updatedAt    | ISO 8601          | 更新时间         |
 
 **金额在领域模型和 API 中使用整数最小货币单位存储，而不是直接使用 JavaScript 浮点数。**
 
 | 页面展示价格 | API priceMinor |
-|---:|---:|
-| $9.99 | 999 |
-| $29.90 | 2990 |
-| $99.00 | 9900 |
+| -----------: | -------------: |
+|        $9.99 |            999 |
+|       $29.90 |           2990 |
+|       $99.00 |           9900 |
 
 这样能够避免浮点计算精度问题。对于 MVP，暂时固定 USD，避免多货币体系带来的额外复杂度。
 
 ### Subscription Entity（预留）
 
-| 属性 | 数据类型 | 业务含义 |
-|---|---|---|
-| id | UUID | 订阅唯一标识 |
-| customerId | UUID | 关联客户 |
-| planId | UUID | 关联套餐 |
-| status | SubscriptionStatus | 订阅状态 |
-| priceSnapshotMinor | integer | 创建订阅时的价格快照 |
-| startAt | ISO 8601 | 开始时间 |
-| endAt | ISO 8601 | 到期时间 |
-| createdAt | ISO 8601 | 创建时间 |
-| updatedAt | ISO 8601 | 更新时间 |
+| 属性               | 数据类型           | 业务含义             |
+| ------------------ | ------------------ | -------------------- |
+| id                 | UUID               | 订阅唯一标识         |
+| customerId         | UUID               | 关联客户             |
+| planId             | UUID               | 关联套餐             |
+| status             | SubscriptionStatus | 订阅状态             |
+| priceSnapshotMinor | integer            | 创建订阅时的价格快照 |
+| startAt            | ISO 8601           | 开始时间             |
+| endAt              | ISO 8601           | 到期时间             |
+| createdAt          | ISO 8601           | 创建时间             |
+| updatedAt          | ISO 8601           | 更新时间             |
 
 为什么需要价格快照？假设客户购买套餐时的价格是 29 美元，之后运营人员将套餐价格调整为 49 美元。如果订阅记录直接读取套餐当前价格，就可能导致历史业务数据发生错误。虽然本项目不会实现真实计费，但通过这个字段可以体现对领域建模和数据一致性的理解。
 
@@ -133,12 +133,12 @@ stateDiagram-v2
  INACTIVE --> [*]: Delete 无关联订阅记录
 ```
 
-| 当前状态 | 操作 | 目标状态 | 约束 |
-|---|---|---|---|
-| 未创建 | Create | ACTIVE | 默认启用，也允许创建为 INACTIVE |
-| ACTIVE | Deactivate | INACTIVE | 不影响已有订阅 |
-| INACTIVE | Activate | ACTIVE | 无额外限制 |
-| ACTIVE / INACTIVE | Delete | 实体删除 | 不存在关联订阅记录 |
+| 当前状态          | 操作       | 目标状态 | 约束                            |
+| ----------------- | ---------- | -------- | ------------------------------- |
+| 未创建            | Create     | ACTIVE   | 默认启用，也允许创建为 INACTIVE |
+| ACTIVE            | Deactivate | INACTIVE | 不影响已有订阅                  |
+| INACTIVE          | Activate   | ACTIVE   | 无额外限制                      |
+| ACTIVE / INACTIVE | Delete     | 实体删除 | 不存在关联订阅记录              |
 
 删除不是 CustomerStatus 中的一个枚举值，而是一个独立的资源删除操作。
 
@@ -157,17 +157,17 @@ stateDiagram-v2
 
 套餐归档后不再支持重新发布；如需重新使用，可以在未来增加复制套餐能力。
 
-| 当前状态 | 操作 | 目标状态 | 是否允许 |
-|---|---|---|---|
-| 未创建 | Create | DRAFT | 是 |
-| DRAFT | Edit | DRAFT | 是 |
-| DRAFT | Publish | PUBLISHED | 是 |
-| PUBLISHED | Edit | PUBLISHED | 是，计费周期不可修改 |
-| PUBLISHED | Archive | ARCHIVED | 是 |
-| PUBLISHED | Delete | — | 否 |
-| ARCHIVED | Edit | — | 否 |
-| ARCHIVED | Publish | — | 否 |
-| DRAFT / ARCHIVED | Delete | 实体删除 | 无关联订阅时允许 |
+| 当前状态         | 操作    | 目标状态  | 是否允许             |
+| ---------------- | ------- | --------- | -------------------- |
+| 未创建           | Create  | DRAFT     | 是                   |
+| DRAFT            | Edit    | DRAFT     | 是                   |
+| DRAFT            | Publish | PUBLISHED | 是                   |
+| PUBLISHED        | Edit    | PUBLISHED | 是，计费周期不可修改 |
+| PUBLISHED        | Archive | ARCHIVED  | 是                   |
+| PUBLISHED        | Delete  | —         | 否                   |
+| ARCHIVED         | Edit    | —         | 否                   |
+| ARCHIVED         | Publish | —         | 否                   |
+| DRAFT / ARCHIVED | Delete  | 实体删除  | 无关联订阅时允许     |
 
 与普通 CRUD 相比，这部分逻辑非常适合用于测试 Agent 对业务规则的理解。前端 UI 可以根据状态控制按钮可用性，但 Mock 或真实后端必须再次校验状态迁移合法性。不能仅靠隐藏按钮保证业务正确。
 
@@ -175,22 +175,22 @@ stateDiagram-v2
 
 为所有核心业务规则分配唯一编号。
 
-| 规则编号 | 业务规则 | 适用版本 |
-|---|---|---|
-| BR-CUS-001 | 客户邮箱去除首尾空格并按大小写不敏感方式检查唯一性 | V1.0 |
-| BR-CUS-002 | 客户状态仅允许 ACTIVE、INACTIVE | V1.0 |
-| BR-CUS-003 | 停用客户不能创建新订阅 | V1.1 |
-| BR-CUS-004 | 存在关联订阅记录的客户不得删除 | V1.1 |
-| BR-PLN-001 | 套餐价格为非负整数最小货币单位 | V1.0 |
-| BR-PLN-002 | 套餐创建时默认处于 DRAFT | V1.0 |
-| BR-PLN-003 | 仅 PUBLISHED 套餐可用于创建订阅 | V1.1 |
-| BR-PLN-004 | PUBLISHED 套餐不能直接删除 | V1.0 |
-| BR-PLN-005 | ARCHIVED 套餐不能编辑或重新发布 | V1.0 |
-| BR-PLN-006 | 套餐发布后不得修改计费周期 | V1.0 |
-| BR-PLN-007 | 存在关联订阅记录的套餐不得删除 | V1.1 |
-| BR-SUB-001 | 订阅必须关联有效客户及套餐 | V1.1 |
-| BR-SUB-002 | 订阅结束时间必须晚于开始时间 | V1.1 |
-| BR-SUB-003 | 订阅必须保存创建时的价格快照 | V1.1 |
+| 规则编号   | 业务规则                                           | 适用版本 |
+| ---------- | -------------------------------------------------- | -------- |
+| BR-CUS-001 | 客户邮箱去除首尾空格并按大小写不敏感方式检查唯一性 | V1.0     |
+| BR-CUS-002 | 客户状态仅允许 ACTIVE、INACTIVE                    | V1.0     |
+| BR-CUS-003 | 停用客户不能创建新订阅                             | V1.1     |
+| BR-CUS-004 | 存在关联订阅记录的客户不得删除                     | V1.1     |
+| BR-PLN-001 | 套餐价格为非负整数最小货币单位                     | V1.0     |
+| BR-PLN-002 | 套餐创建时默认处于 DRAFT                           | V1.0     |
+| BR-PLN-003 | 仅 PUBLISHED 套餐可用于创建订阅                    | V1.1     |
+| BR-PLN-004 | PUBLISHED 套餐不能直接删除                         | V1.0     |
+| BR-PLN-005 | ARCHIVED 套餐不能编辑或重新发布                    | V1.0     |
+| BR-PLN-006 | 套餐发布后不得修改计费周期                         | V1.0     |
+| BR-PLN-007 | 存在关联订阅记录的套餐不得删除                     | V1.1     |
+| BR-SUB-001 | 订阅必须关联有效客户及套餐                         | V1.1     |
+| BR-SUB-002 | 订阅结束时间必须晚于开始时间                       | V1.1     |
+| BR-SUB-003 | 订阅必须保存创建时的价格快照                       | V1.1     |
 
 ```mermaid
 flowchart TD

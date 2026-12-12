@@ -8,29 +8,29 @@
 
 延续上一阶段的技术选型，并进一步明确每项技术的使用边界。
 
-| 技术领域 | 技术选型 | 使用职责 |
-|---|---|---|
-| UI Framework | React | 组件化 UI |
-| Language | TypeScript | 静态类型系统 |
-| Build Tool | Vite | 开发及构建 |
-| Package Manager | pnpm | 依赖管理 |
-| Router | React Router | 路由、URL 状态 |
-| UI Library | Ant Design | 中后台基础组件 |
-| Server State | TanStack Query | 服务端数据及缓存 |
-| Client State | React State / Context | 局部及少量全局状态 |
-| Global Store | Zustand（按需） | 跨组件共享客户端状态 |
-| Form | Ant Design Form | 表单状态与交互 |
-| Schema Validation | Zod | 边界数据及领域输入校验 |
-| HTTP Client | Fetch-based Client | 统一网络请求 |
-| API Contract | OpenAPI 3.1 | 前后端接口契约 |
-| API Type Generation | openapi-typescript | 接口类型生成 |
-| Mock | MSW | 网络层模拟 |
-| Unit Test | Vitest | 单元测试 |
-| Component Test | Testing Library | 组件行为测试 |
-| E2E Test | Playwright | 浏览器业务流程测试 |
-| Lint | ESLint | 代码及架构约束 |
-| Formatter | Prettier | 格式化 |
-| CI | GitHub Actions | 自动化质量门禁 |
+| 技术领域            | 技术选型              | 使用职责               |
+| ------------------- | --------------------- | ---------------------- |
+| UI Framework        | React                 | 组件化 UI              |
+| Language            | TypeScript            | 静态类型系统           |
+| Build Tool          | Vite                  | 开发及构建             |
+| Package Manager     | pnpm                  | 依赖管理               |
+| Router              | React Router          | 路由、URL 状态         |
+| UI Library          | Ant Design            | 中后台基础组件         |
+| Server State        | TanStack Query        | 服务端数据及缓存       |
+| Client State        | React State / Context | 局部及少量全局状态     |
+| Global Store        | Zustand（按需）       | 跨组件共享客户端状态   |
+| Form                | Ant Design Form       | 表单状态与交互         |
+| Schema Validation   | Zod                   | 边界数据及领域输入校验 |
+| HTTP Client         | Fetch-based Client    | 统一网络请求           |
+| API Contract        | OpenAPI 3.1           | 前后端接口契约         |
+| API Type Generation | openapi-typescript    | 接口类型生成           |
+| Mock                | MSW                   | 网络层模拟             |
+| Unit Test           | Vitest                | 单元测试               |
+| Component Test      | Testing Library       | 组件行为测试           |
+| E2E Test            | Playwright            | 浏览器业务流程测试     |
+| Lint                | ESLint                | 代码及架构约束         |
+| Formatter           | Prettier              | 格式化                 |
+| CI                  | GitHub Actions        | 自动化质量门禁         |
 
 这里不在 Phase 0 锁定所有依赖的精确版本，Phase 1 初始化时再进行兼容性确认，通过 lockfile 固定实际安装版本。
 
@@ -128,16 +128,16 @@ saas-hub/
 
 以 Customers Feature 为例：
 
-| 内部模块 | 职责 | 不应该负责 |
-|---|---|---|
-| pages | 业务页面组装 | 直接实现 HTTP 请求 |
-| components | 领域业务组件 | 直接操作其他领域数据 |
-| hooks | 查询、Mutation、交互编排 | 复杂纯领域计算 |
-| api | 客户接口调用 | 页面及弹窗逻辑 |
-| model | 类型、Schema、状态规则 | React UI |
-| utils | 纯函数及数据转换 | 副作用和网络请求 |
-| tests | 当前领域测试 | 无关模块测试 |
-| index.ts | Feature Public API | 暴露全部内部实现 |
+| 内部模块   | 职责                     | 不应该负责           |
+| ---------- | ------------------------ | -------------------- |
+| pages      | 业务页面组装             | 直接实现 HTTP 请求   |
+| components | 领域业务组件             | 直接操作其他领域数据 |
+| hooks      | 查询、Mutation、交互编排 | 复杂纯领域计算       |
+| api        | 客户接口调用             | 页面及弹窗逻辑       |
+| model      | 类型、Schema、状态规则   | React UI             |
+| utils      | 纯函数及数据转换         | 副作用和网络请求     |
+| tests      | 当前领域测试             | 无关模块测试         |
+| index.ts   | Feature Public API       | 暴露全部内部实现     |
 
 ### 单个业务模块目标结构
 
@@ -209,38 +209,38 @@ flowchart TD
 
 ## 8.1 状态分类与技术选型
 
-| 状态分类 | 示例 | 工具 |
-|---|---|---|
-| Server State | 客户列表、套餐列表、实体详情 | TanStack Query |
-| URL State | 页码、关键词、筛选、排序 | React Router |
-| Form State | 字段值、校验、Dirty 状态 | Ant Design Form |
-| Local UI State | 弹窗、Drawer、当前编辑对象 ID | React useState |
-| Global Client State | 侧边栏、主题、全局用户偏好 | Zustand / Context（按需） |
-| Derived State | 按钮可用性、状态标签、计算结果 | Render-time Computation |
+| 状态分类            | 示例                           | 工具                      |
+| ------------------- | ------------------------------ | ------------------------- |
+| Server State        | 客户列表、套餐列表、实体详情   | TanStack Query            |
+| URL State           | 页码、关键词、筛选、排序       | React Router              |
+| Form State          | 字段值、校验、Dirty 状态       | Ant Design Form           |
+| Local UI State      | 弹窗、Drawer、当前编辑对象 ID  | React useState            |
+| Global Client State | 侧边栏、主题、全局用户偏好     | Zustand / Context（按需） |
+| Derived State       | 按钮可用性、状态标签、计算结果 | Render-time Computation   |
 
 React 官方文档强调，应避免冗余、重复及相互矛盾的状态；TanStack Query 则通过 Query Key 和缓存失效机制管理服务端数据。React Router 可以使用 URL Search Params 表达可导航的页面状态。
 
 ## 8.2 具体业务状态归属
 
-| 状态 | 所有者 |
-|---|---|
-| 客户列表数据 | TanStack Query |
-| 客户详情数据 | TanStack Query |
-| 套餐列表数据 | TanStack Query |
-| 列表请求 Loading | TanStack Query |
-| 列表请求 Error | TanStack Query |
-| 创建请求 Pending | Mutation |
-| 当前页码 | URL Search Params |
-| 当前筛选状态 | URL Search Params |
-| 已提交搜索关键词 | URL Search Params |
-| 正在输入的搜索关键词 | SearchForm |
-| 新增弹窗是否打开 | 页面局部状态 |
-| 当前编辑客户 ID | 页面局部状态 |
-| 客户表单字段值 | Ant Design Form |
-| 表单校验错误 | Ant Design Form |
-| 套餐能否删除 | 领域规则计算 |
-| 侧边栏是否折叠 | Layout State，必要时 Zustand |
-| 全局主题 | Context 或 Zustand |
+| 状态                 | 所有者                       |
+| -------------------- | ---------------------------- |
+| 客户列表数据         | TanStack Query               |
+| 客户详情数据         | TanStack Query               |
+| 套餐列表数据         | TanStack Query               |
+| 列表请求 Loading     | TanStack Query               |
+| 列表请求 Error       | TanStack Query               |
+| 创建请求 Pending     | Mutation                     |
+| 当前页码             | URL Search Params            |
+| 当前筛选状态         | URL Search Params            |
+| 已提交搜索关键词     | URL Search Params            |
+| 正在输入的搜索关键词 | SearchForm                   |
+| 新增弹窗是否打开     | 页面局部状态                 |
+| 当前编辑客户 ID      | 页面局部状态                 |
+| 客户表单字段值       | Ant Design Form              |
+| 表单校验错误         | Ant Design Form              |
+| 套餐能否删除         | 领域规则计算                 |
+| 侧边栏是否折叠       | Layout State，必要时 Zustand |
+| 全局主题             | Context 或 Zustand           |
 
 ## 8.3 状态选择决策树
 
@@ -264,15 +264,15 @@ MVP 不强制引入 Zustand。当跨页面的客户端状态出现明确需求�
 
 ## 8.4 Query Key 设计规范
 
-| 查询场景 | Query Key 逻辑结构 |
-|---|---|
-| 所有客户相关查询 | customers |
-| 客户列表 | customers / list / queryParams |
-| 客户详情 | customers / detail / customerId |
-| 所有套餐相关查询 | plans |
-| 套餐列表 | plans / list / queryParams |
-| 套餐详情 | plans / detail / planId |
-| 可用套餐选项 | plans / options / published |
+| 查询场景         | Query Key 逻辑结构              |
+| ---------------- | ------------------------------- |
+| 所有客户相关查询 | customers                       |
+| 客户列表         | customers / list / queryParams  |
+| 客户详情         | customers / detail / customerId |
+| 所有套餐相关查询 | plans                           |
+| 套餐列表         | plans / list / queryParams      |
+| 套餐详情         | plans / detail / planId         |
+| 可用套餐选项     | plans / options / published     |
 
 每个领域维护自己的 Query Key Factory。不允许在不同组件中随意拼接 Query Key，也不能遗漏会影响查询结果的筛选参数。
 
@@ -297,31 +297,31 @@ sequenceDiagram
 
 创建或编辑成功后，触发相应列表和详情缓存的刷新。刷新失败与写入失败需要区别处理。
 
-| 业务操作 | 缓存策略 |
-|---|---|
-| 创建客户 | 失效客户列表查询 |
-| 编辑客户 | 更新或失效客户详情、客户列表 |
-| 删除客户 | 清理对应详情缓存、失效客户列表 |
-| 启用或停用客户 | 失效详情、列表及相关选项 |
-| 发布套餐 | 失效套餐详情、列表及可用套餐选项 |
-| 归档套餐 | 失效套餐详情、列表及可用套餐选项 |
+| 业务操作       | 缓存策略                         |
+| -------------- | -------------------------------- |
+| 创建客户       | 失效客户列表查询                 |
+| 编辑客户       | 更新或失效客户详情、客户列表     |
+| 删除客户       | 清理对应详情缓存、失效客户列表   |
+| 启用或停用客户 | 失效详情、列表及相关选项         |
+| 发布套餐       | 失效套餐详情、列表及可用套餐选项 |
+| 归档套餐       | 失效套餐详情、列表及可用套餐选项 |
 
 如果删除的是当前页最后一条记录，需要根据最新总条数调整有效页码并重新查询。
 
 ## 8.6 React 状态与 Hooks 约束
 
-| 规则编号 | 规范 |
-|---|---|
-| STATE-001 | 禁止将 Query 数据重复复制到 Zustand |
-| STATE-002 | 禁止将表单完整字段值复制到全局 Store |
-| STATE-003 | 派生数据优先计算，不通过 Effect 同步 |
-| STATE-004 | URL 管理已提交的列表查询参数 |
-| STATE-005 | 不使用 Effect 处理可以直接由用户事件处理的操作 |
+| 规则编号  | 规范                                             |
+| --------- | ------------------------------------------------ |
+| STATE-001 | 禁止将 Query 数据重复复制到 Zustand              |
+| STATE-002 | 禁止将表单完整字段值复制到全局 Store             |
+| STATE-003 | 派生数据优先计算，不通过 Effect 同步             |
+| STATE-004 | URL 管理已提交的列表查询参数                     |
+| STATE-005 | 不使用 Effect 处理可以直接由用户事件处理的操作   |
 | STATE-006 | 不提前使用 useMemo、useCallback 进行无依据的优化 |
-| STATE-007 | 自定义 Hooks 必须具有明确的可复用职责 |
-| STATE-008 | 复杂纯业务逻辑从 Hooks 中提取为纯函数 |
-| STATE-009 | Mutation 执行期间防止重复提交 |
-| STATE-010 | 状态应尽可能接近其使用位置 |
+| STATE-007 | 自定义 Hooks 必须具有明确的可复用职责            |
+| STATE-008 | 复杂纯业务逻辑从 Hooks 中提取为纯函数            |
+| STATE-009 | Mutation 执行期间防止重复提交                    |
+| STATE-010 | 状态应尽可能接近其使用位置                       |
 
 这些不是全部 React 最佳实践，而是 SaaS Hub 最应该优先落实的状态管理约束。
 

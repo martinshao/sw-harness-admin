@@ -4,6 +4,9 @@
 
 ### Added
 
+- Phase 1：SPEC-000规格、24项台账、React应用外壳、严格类型与Lint、Vitest及Chromium测试、解析型架构守卫、最小Harness与CI配置。
+- 共享Skills、同步与HC-001—010一致性校验、状态交接和反馈机制。实际执行证据及未完成外部验收见SPEC-000。
+
 - 沉淀 DEL-001—009 九项 Phase 0 工程设计资产，保留来源指纹、原始编号及待评审状态。
 - 补齐客户、套餐共 18 项 P0 需求的验收和计划测试追踪，建立知识导航与实施交接边界。
 - 依据参考方案第八节建立产品工程、契约、知识库、规格、Harness、Agent 适配及测试目录。
@@ -11,5 +14,5 @@
 
 ### 尚未实施
 
-- React / TypeScript 工程、依赖与锁文件。
-- 业务代码、接口定义、Mock、自动化测试、CI 和 Skill 同步。
+- 远程 CI、分支保护及真实双 Agent Smoke / Handoff 尚待验证。
+- 业务 CRUD、OpenAPI、API Client 与 Mock 留待后续阶段。

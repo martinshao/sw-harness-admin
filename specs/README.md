@@ -1,5 +1,7 @@
 # Feature Specifications
 
+基础工程先执行 [SPEC-000](SPEC-000-project-foundation/spec.md)，状态见 [工程任务台账](SPEC-000-project-foundation/tasks.md)。DEL-009 保留为业务设计入口，当前没有CRUD。
+
 > 交付物：DEL-009 · 基线：P0-DESIGN-001 / v0.1 · 整理日期：2026-12-11
 > 状态：正式设计资产已落盘，待人工评审；未实现、未进行运行验证。负责人：待指定。
 > 输入：[SaaS-Hub-Phase-0.md](../ref/SaaS-Hub-Phase-0.md)；输入 SHA-256：`c45be5356ea5c526e5df4554dca5616edfc8044e43925dbc844bf048c5eadeaf`。
@@ -11,18 +13,18 @@
 
 ## 13.3 通用交互验收
 
-| 编号 | 验收条件 |
-|---|---|
+| 编号       | 验收条件                             |
+| ---------- | ------------------------------------ |
 | AC-COM-001 | 两个业务模块使用同一套公共 DataTable |
 | AC-COM-002 | 两个业务模块使用同一套公共 FormModal |
-| AC-COM-003 | 首次查询展示合理加载状态 |
-| AC-COM-004 | 无数据时展示 Empty State |
-| AC-COM-005 | 查询失败时支持重试 |
-| AC-COM-006 | Mutation 期间禁止重复提交 |
-| AC-COM-007 | 提交失败后保留用户输入 |
-| AC-COM-008 | 删除和归档等危险操作需要确认 |
-| AC-COM-009 | 页面刷新后恢复有效查询条件 |
-| AC-COM-010 | 弹窗关闭后焦点合理恢复 |
+| AC-COM-003 | 首次查询展示合理加载状态             |
+| AC-COM-004 | 无数据时展示 Empty State             |
+| AC-COM-005 | 查询失败时支持重试                   |
+| AC-COM-006 | Mutation 期间禁止重复提交            |
+| AC-COM-007 | 提交失败后保留用户输入               |
+| AC-COM-008 | 删除和归档等危险操作需要确认         |
+| AC-COM-009 | 页面刷新后恢复有效查询条件           |
+| AC-COM-010 | 弹窗关闭后焦点合理恢复               |
 
 ## 通用验收执行约定
 

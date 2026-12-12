@@ -6,18 +6,18 @@
 
 ### 架构约束清单
 
-| 规则编号 | 约束 | 后续执行机制 |
-|---|---|---|
-| ARCH-001 | Shared 不得依赖 Features 或 App | ESLint |
-| ARCH-002 | Features 不得依赖 App | ESLint |
-| ARCH-003 | Feature 不得直接引用其他 Feature 内部实现 | ESLint |
-| ARCH-004 | 跨模块依赖必须经过公开接口并经过设计评审 | ESLint + Review |
-| ARCH-005 | 禁止循环依赖 | 依赖分析工具 |
-| ARCH-006 | 页面不得直接调用 fetch | ESLint / Review |
-| ARCH-007 | API 请求必须通过统一 Client | ESLint / Review |
-| ARCH-008 | 生产业务代码不得直接依赖 Mock 数据 | ESLint |
-| ARCH-009 | 自动生成的 API 类型不得手工修改 | CI |
-| ARCH-010 | 领域纯逻辑不得依赖 React | ESLint / Review |
+| 规则编号 | 约束                                      | 后续执行机制    |
+| -------- | ----------------------------------------- | --------------- |
+| ARCH-001 | Shared 不得依赖 Features 或 App           | ESLint          |
+| ARCH-002 | Features 不得依赖 App                     | ESLint          |
+| ARCH-003 | Feature 不得直接引用其他 Feature 内部实现 | ESLint          |
+| ARCH-004 | 跨模块依赖必须经过公开接口并经过设计评审  | ESLint + Review |
+| ARCH-005 | 禁止循环依赖                              | 依赖分析工具    |
+| ARCH-006 | 页面不得直接调用 fetch                    | ESLint / Review |
+| ARCH-007 | API 请求必须通过统一 Client               | ESLint / Review |
+| ARCH-008 | 生产业务代码不得直接依赖 Mock 数据        | ESLint          |
+| ARCH-009 | 自动生成的 API 类型不得手工修改           | CI              |
+| ARCH-010 | 领域纯逻辑不得依赖 React                  | ESLint / Review |
 
 订阅模块在未来可以通过 Customers 和 Plans 的公开 API 查询客户及套餐选项，但不能直接访问其页面组件、私有状态和内部缓存实现。这份约束清单就是未来 Harness Guardrails 的初始设计依据。
 
@@ -37,48 +37,48 @@ flowchart TD
  Q --- B[健壮性 Reliability]
 ```
 
-| 质量维度 | 衡量标准 |
-|---|---|
-| 功能正确性 | 所有 P0 业务验收条件通过 |
-| 可维护性 | 职责明确、类型安全、命名清晰 |
-| 可测试性 | 核心业务规则可以独立验证 |
-| 架构一致性 | 不存在非法依赖及架构违规 |
-| 可复用性 | 两个模块真实复用公共表格和表单 |
-| 健壮性 | 正确处理请求失败、非法操作及边界场景 |
-| 安全性 | 无敏感凭证泄露、不执行不可信内容 |
-| 可访问性 | 表单标签、键盘交互、焦点行为及状态提示可用 |
+| 质量维度   | 衡量标准                                   |
+| ---------- | ------------------------------------------ |
+| 功能正确性 | 所有 P0 业务验收条件通过                   |
+| 可维护性   | 职责明确、类型安全、命名清晰               |
+| 可测试性   | 核心业务规则可以独立验证                   |
+| 架构一致性 | 不存在非法依赖及架构违规                   |
+| 可复用性   | 两个模块真实复用公共表格和表单             |
+| 健壮性     | 正确处理请求失败、非法操作及边界场景       |
+| 安全性     | 无敏感凭证泄露、不执行不可信内容           |
+| 可访问性   | 表单标签、键盘交互、焦点行为及状态提示可用 |
 
 ## 12.2 TypeScript 规范基线
 
-| 编号 | 规范 |
-|---|---|
-| TS-001 | 开启 TypeScript strict 模式 |
-| TS-002 | 禁止无合理依据使用 any |
+| 编号   | 规范                                       |
+| ------ | ------------------------------------------ |
+| TS-001 | 开启 TypeScript strict 模式                |
+| TS-002 | 禁止无合理依据使用 any                     |
 | TS-003 | 外部不确定数据使用 unknown，并进行类型收窄 |
-| TS-004 | 禁止通过类型断言掩盖真实类型错误 |
-| TS-005 | API 类型通过统一契约生成 |
-| TS-006 | 领域状态使用明确的联合类型或枚举 |
-| TS-007 | 对重要状态分支进行穷尽性检查 |
-| TS-008 | 类型定义与使用领域保持合理内聚 |
-| TS-009 | 不使用 ts-ignore 随意绕过类型检查 |
-| TS-010 | 边界数据必须考虑运行时校验 |
+| TS-004 | 禁止通过类型断言掩盖真实类型错误           |
+| TS-005 | API 类型通过统一契约生成                   |
+| TS-006 | 领域状态使用明确的联合类型或枚举           |
+| TS-007 | 对重要状态分支进行穷尽性检查               |
+| TS-008 | 类型定义与使用领域保持合理内聚             |
+| TS-009 | 不使用 ts-ignore 随意绕过类型检查          |
+| TS-010 | 边界数据必须考虑运行时校验                 |
 
 ## 12.3 React 组件规范基线
 
-| 编号 | 规范 |
-|---|---|
-| REACT-001 | 组件应具有明确的主要职责 |
-| REACT-002 | 渲染过程保持纯净 |
-| REACT-003 | 不在组件渲染过程中执行网络请求 |
-| REACT-004 | 不直接修改 Props 和 State |
-| REACT-005 | 遵循 Rules of Hooks |
+| 编号      | 规范                                        |
+| --------- | ------------------------------------------- |
+| REACT-001 | 组件应具有明确的主要职责                    |
+| REACT-002 | 渲染过程保持纯净                            |
+| REACT-003 | 不在组件渲染过程中执行网络请求              |
+| REACT-004 | 不直接修改 Props 和 State                   |
+| REACT-005 | 遵循 Rules of Hooks                         |
 | REACT-006 | Effect 用于与外部系统同步，而非任意业务编排 |
-| REACT-007 | 复杂业务逻辑优先提取至纯函数或领域模块 |
-| REACT-008 | 列表渲染使用稳定业务 ID 作为 Key |
-| REACT-009 | 不无依据地使用 memo 及其他性能优化 |
-| REACT-010 | 所有数据页面考虑 Loading、Empty、Error |
-| REACT-011 | 不在组件内部声明需要保持身份稳定的子组件 |
-| REACT-012 | 优先通过组合实现组件复用 |
+| REACT-007 | 复杂业务逻辑优先提取至纯函数或领域模块      |
+| REACT-008 | 列表渲染使用稳定业务 ID 作为 Key            |
+| REACT-009 | 不无依据地使用 memo 及其他性能优化          |
+| REACT-010 | 所有数据页面考虑 Loading、Empty、Error      |
+| REACT-011 | 不在组件内部声明需要保持身份稳定的子组件    |
+| REACT-012 | 优先通过组合实现组件复用                    |
 
 这些约束后续需要分别映射到 ESLint、TypeScript、Review Skill、测试以及项目规范文档。
 
@@ -104,56 +104,56 @@ flowchart TD
 
 ### 单元测试
 
-| 测试对象 | 重点 |
-|---|---|
-| Customer Schema | 邮箱格式、必填项、字符长度 |
-| Customer Rules | 客户状态及删除条件 |
-| Plan Schema | 金额范围、权益字段 |
-| Plan Rules | 合法和非法状态迁移 |
-| Currency Formatter | 金额格式化、整数转换 |
-| Pagination Utilities | 页码范围和边界 |
-| Query Parameter Parser | URL 参数合法性 |
+| 测试对象               | 重点                       |
+| ---------------------- | -------------------------- |
+| Customer Schema        | 邮箱格式、必填项、字符长度 |
+| Customer Rules         | 客户状态及删除条件         |
+| Plan Schema            | 金额范围、权益字段         |
+| Plan Rules             | 合法和非法状态迁移         |
+| Currency Formatter     | 金额格式化、整数转换       |
+| Pagination Utilities   | 页码范围和边界             |
+| Query Parameter Parser | URL 参数合法性             |
 
 ### 组件及集成测试
 
-| 测试对象 | 重点 |
-|---|---|
-| DataTable | 数据、分页、空状态、异常状态 |
-| FormModal | 初始化、提交、取消、失败处理 |
-| CustomerForm | 字段验证及服务端错误 |
-| PlanForm | 金额输入及状态限制 |
-| Customers Feature | 查询与 CRUD 协作 |
-| Plans Feature | 查询、发布、归档及删除 |
+| 测试对象          | 重点                         |
+| ----------------- | ---------------------------- |
+| DataTable         | 数据、分页、空状态、异常状态 |
+| FormModal         | 初始化、提交、取消、失败处理 |
+| CustomerForm      | 字段验证及服务端错误         |
+| PlanForm          | 金额输入及状态限制           |
+| Customers Feature | 查询与 CRUD 协作             |
+| Plans Feature     | 查询、发布、归档及删除       |
 
 ### E2E 测试
 
-| 编号 | 业务路径 |
-|---|---|
-| E2E-001 | 创建客户 → 搜索客户 → 编辑 → 删除 |
+| 编号    | 业务路径                                 |
+| ------- | ---------------------------------------- |
+| E2E-001 | 创建客户 → 搜索客户 → 编辑 → 删除        |
 | E2E-002 | 创建重复邮箱客户 → 展示错误 → 修正后提交 |
-| E2E-003 | 客户查询 → 分页 → 筛选 → URL 恢复 |
-| E2E-004 | 创建套餐 → 编辑 → 发布 → 归档 |
-| E2E-005 | 已发布套餐无法删除 |
-| E2E-006 | 已归档套餐无法编辑或重新发布 |
-| E2E-007 | 请求失败 → 重试 → 恢复正常 |
-| E2E-008 | 删除当前页最后一条记录 → 页码修正 |
-| E2E-009 | 页面重新加载后保留有效查询条件 |
+| E2E-003 | 客户查询 → 分页 → 筛选 → URL 恢复        |
+| E2E-004 | 创建套餐 → 编辑 → 发布 → 归档            |
+| E2E-005 | 已发布套餐无法删除                       |
+| E2E-006 | 已归档套餐无法编辑或重新发布             |
+| E2E-007 | 请求失败 → 重试 → 恢复正常               |
+| E2E-008 | 删除当前页最后一条记录 → 页码修正        |
+| E2E-009 | 页面重新加载后保留有效查询条件           |
 
 ## 12.5 自动化质量门禁
 
 Phase 0 先定义这些门禁，Phase 1 开始逐步实现。
 
-| Gate | 检查内容 | 阻塞合并 |
-|---|---|:---:|
-| GATE-001 | ESLint | ✓ |
-| GATE-002 | TypeScript Check | ✓ |
-| GATE-003 | Unit / Integration Tests | ✓ |
-| GATE-004 | Production Build | ✓ |
-| GATE-005 | Architecture Check | ✓ |
-| GATE-006 | Contract Check | ✓ |
-| GATE-007 | Critical E2E Tests | ✓ |
-| GATE-008 | Harness Asset Consistency | ✓ |
-| GATE-009 | Code Review | 人工审核 |
+| Gate     | 检查内容                  | 阻塞合并 |
+| -------- | ------------------------- | :------: |
+| GATE-001 | ESLint                    |    ✓     |
+| GATE-002 | TypeScript Check          |    ✓     |
+| GATE-003 | Unit / Integration Tests  |    ✓     |
+| GATE-004 | Production Build          |    ✓     |
+| GATE-005 | Architecture Check        |    ✓     |
+| GATE-006 | Contract Check            |    ✓     |
+| GATE-007 | Critical E2E Tests        |    ✓     |
+| GATE-008 | Harness Asset Consistency |    ✓     |
+| GATE-009 | Code Review               | 人工审核 |
 
 核心领域规则要求覆盖全部已定义的合法状态迁移、非法迁移和重要输入边界。不设置一个缺乏业务依据的全仓库 100% 测试覆盖率目标。
 

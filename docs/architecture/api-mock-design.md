@@ -22,88 +22,88 @@ flowchart TD
 
 ## 9.2 通用 API 规范
 
-| 项目 | 规范 |
-|---|---|
-| Base Path | `/api/v1` |
-| 数据格式 | JSON |
-| 字段命名 | camelCase |
-| 资源标识 | UUID |
-| 时间格式 | ISO 8601，UTC |
-| 分页模式 | Page-based Pagination |
-| 页码起点 | 1 |
-| 默认 pageSize | 20 |
-| 最大 pageSize | 100 |
-| 排序方向 | asc / desc |
-| 金额 | 整数最小货币单位 |
-| 错误处理 | HTTP Status + 结构化错误响应 |
-| API 版本 | URL Versioning |
+| 项目          | 规范                         |
+| ------------- | ---------------------------- |
+| Base Path     | `/api/v1`                    |
+| 数据格式      | JSON                         |
+| 字段命名      | camelCase                    |
+| 资源标识      | UUID                         |
+| 时间格式      | ISO 8601，UTC                |
+| 分页模式      | Page-based Pagination        |
+| 页码起点      | 1                            |
+| 默认 pageSize | 20                           |
+| 最大 pageSize | 100                          |
+| 排序方向      | asc / desc                   |
+| 金额          | 整数最小货币单位             |
+| 错误处理      | HTTP Status + 结构化错误响应 |
+| API 版本      | URL Versioning               |
 
 HTTP 状态码表达请求结果，不设计所有接口都返回 HTTP 200，再通过业务字段判断成功失败的模式。
 
 ## 9.3 客户管理 API
 
-| Method | Endpoint | 功能 | 成功状态码 |
-|---|---|---|---:|
-| GET | /customers | 获取客户列表 | 200 |
-| GET | /customers/:id | 获取客户详情 | 200 |
-| POST | /customers | 创建客户 | 201 |
-| PATCH | /customers/:id | 修改客户信息 | 200 |
-| PATCH | /customers/:id/status | 修改客户状态 | 200 |
-| DELETE | /customers/:id | 删除客户 | 204 |
+| Method | Endpoint              | 功能         | 成功状态码 |
+| ------ | --------------------- | ------------ | ---------: |
+| GET    | /customers            | 获取客户列表 |        200 |
+| GET    | /customers/:id        | 获取客户详情 |        200 |
+| POST   | /customers            | 创建客户     |        201 |
+| PATCH  | /customers/:id        | 修改客户信息 |        200 |
+| PATCH  | /customers/:id/status | 修改客户状态 |        200 |
+| DELETE | /customers/:id        | 删除客户     |        204 |
 
 完整路径统一添加 `/api/v1` 前缀。
 
 ### 客户列表查询参数
 
-| 参数 | 类型 | 默认值 | 说明 |
-|---|---|---|---|
-| page | integer | 1 | 页码 |
-| pageSize | integer | 20 | 每页数量 |
-| keyword | string | 无 | 企业名称搜索 |
-| status | enum | 无 | 客户状态 |
-| sortBy | enum | createdAt | 排序字段 |
-| sortOrder | enum | desc | 排序方向 |
+| 参数      | 类型    | 默认值    | 说明         |
+| --------- | ------- | --------- | ------------ |
+| page      | integer | 1         | 页码         |
+| pageSize  | integer | 20        | 每页数量     |
+| keyword   | string  | 无        | 企业名称搜索 |
+| status    | enum    | 无        | 客户状态     |
+| sortBy    | enum    | createdAt | 排序字段     |
+| sortOrder | enum    | desc      | 排序方向     |
 
 在 MVP 中，客户关键词搜索仅支持企业名称，不默认搜索邮箱。后续增加邮箱搜索时，作为正式增量需求进入 Spec 流程，而不是提前实现。
 
 ### 创建与编辑 DTO 的差异
 
-| 字段 | CreateCustomerRequest | UpdateCustomerRequest | CustomerResponse |
-|---|:---:|:---:|:---:|
-| id | | | ✓ |
-| name | 必填 | 可选 | ✓ |
-| contactName | 必填 | 可选 | ✓ |
-| email | 必填 | 可选 | ✓ |
-| phone | 可选 | 可选 | ✓ |
-| remark | 可选 | 可选 | ✓ |
-| status | 可选 | | ✓ |
-| createdAt | | | ✓ |
-| updatedAt | | | ✓ |
+| 字段        | CreateCustomerRequest | UpdateCustomerRequest | CustomerResponse |
+| ----------- | :-------------------: | :-------------------: | :--------------: |
+| id          |                       |                       |        ✓         |
+| name        |         必填          |         可选          |        ✓         |
+| contactName |         必填          |         可选          |        ✓         |
+| email       |         必填          |         可选          |        ✓         |
+| phone       |         可选          |         可选          |        ✓         |
+| remark      |         可选          |         可选          |        ✓         |
+| status      |         可选          |                       |        ✓         |
+| createdAt   |                       |                       |        ✓         |
+| updatedAt   |                       |                       |        ✓         |
 
 编辑基础信息和修改客户状态是两种不同的业务操作，因此使用不同的接口。
 
 ## 9.4 套餐管理 API
 
-| Method | Endpoint | 功能 | 成功状态码 |
-|---|---|---|---:|
-| GET | /plans | 获取套餐列表 | 200 |
-| GET | /plans/:id | 获取套餐详情 | 200 |
-| POST | /plans | 创建套餐 | 201 |
-| PATCH | /plans/:id | 编辑套餐 | 200 |
-| POST | /plans/:id/publish | 发布套餐 | 200 |
-| POST | /plans/:id/archive | 归档套餐 | 200 |
-| DELETE | /plans/:id | 删除套餐 | 204 |
+| Method | Endpoint           | 功能         | 成功状态码 |
+| ------ | ------------------ | ------------ | ---------: |
+| GET    | /plans             | 获取套餐列表 |        200 |
+| GET    | /plans/:id         | 获取套餐详情 |        200 |
+| POST   | /plans             | 创建套餐     |        201 |
+| PATCH  | /plans/:id         | 编辑套餐     |        200 |
+| POST   | /plans/:id/publish | 发布套餐     |        200 |
+| POST   | /plans/:id/archive | 归档套餐     |        200 |
+| DELETE | /plans/:id         | 删除套餐     |        204 |
 
 套餐发布和归档属于具有明确业务含义的领域操作。采用单独的 Command Endpoint，而不是允许客户端自由修改任意 status 字段。这样能够让状态迁移约束更加明确。
 
 ## 9.5 分页响应数据模型
 
-| 字段 | 类型 | 说明 |
-|---|---|---|
-| items | Entity[] | 当前页数据 |
-| total | integer | 满足查询条件的数据总量 |
-| page | integer | 当前页码 |
-| pageSize | integer | 每页数量 |
+| 字段     | 类型     | 说明                   |
+| -------- | -------- | ---------------------- |
+| items    | Entity[] | 当前页数据             |
+| total    | integer  | 满足查询条件的数据总量 |
+| page     | integer  | 当前页码               |
+| pageSize | integer  | 每页数量               |
 
 不在响应中重复存储可以直接计算的 totalPages。
 
@@ -113,29 +113,29 @@ $$
 
 ## 9.6 API 错误模型
 
-| 字段 | 类型 | 用途 |
-|---|---|---|
-| code | string | 稳定的机器可识别错误码 |
-| message | string | 错误说明 |
-| fieldErrors | array / optional | 字段级校验错误 |
-| requestId | string / optional | 请求追踪标识 |
+| 字段        | 类型              | 用途                   |
+| ----------- | ----------------- | ---------------------- |
+| code        | string            | 稳定的机器可识别错误码 |
+| message     | string            | 错误说明               |
+| fieldErrors | array / optional  | 字段级校验错误         |
+| requestId   | string / optional | 请求追踪标识           |
 
 ### 错误码定义
 
-| HTTP Status | Error Code | 业务场景 |
-|---:|---|---|
-| 400 | VALIDATION_ERROR | 字段格式或参数错误 |
-| 404 | CUSTOMER_NOT_FOUND | 客户不存在 |
-| 404 | PLAN_NOT_FOUND | 套餐不存在 |
-| 409 | CUSTOMER_EMAIL_DUPLICATED | 客户邮箱重复 |
-| 409 | CUSTOMER_HAS_SUBSCRIPTIONS | 客户存在订阅记录 |
-| 409 | PLAN_HAS_SUBSCRIPTIONS | 套餐存在订阅记录 |
-| 409 | PLAN_INVALID_TRANSITION | 套餐状态迁移非法 |
-| 409 | PLAN_DELETE_FORBIDDEN | 已发布套餐不允许删除 |
-| 409 | PLAN_UPDATE_FORBIDDEN | 已归档套餐不可编辑 |
-| 409 | PLAN_BILLING_CYCLE_LOCKED | 已发布套餐计费周期不可修改 |
-| 500 | INTERNAL_ERROR | 服务端异常 |
-| 无 HTTP 响应 | NETWORK_ERROR | 网络连接异常 |
+|  HTTP Status | Error Code                 | 业务场景                   |
+| -----------: | -------------------------- | -------------------------- |
+|          400 | VALIDATION_ERROR           | 字段格式或参数错误         |
+|          404 | CUSTOMER_NOT_FOUND         | 客户不存在                 |
+|          404 | PLAN_NOT_FOUND             | 套餐不存在                 |
+|          409 | CUSTOMER_EMAIL_DUPLICATED  | 客户邮箱重复               |
+|          409 | CUSTOMER_HAS_SUBSCRIPTIONS | 客户存在订阅记录           |
+|          409 | PLAN_HAS_SUBSCRIPTIONS     | 套餐存在订阅记录           |
+|          409 | PLAN_INVALID_TRANSITION    | 套餐状态迁移非法           |
+|          409 | PLAN_DELETE_FORBIDDEN      | 已发布套餐不允许删除       |
+|          409 | PLAN_UPDATE_FORBIDDEN      | 已归档套餐不可编辑         |
+|          409 | PLAN_BILLING_CYCLE_LOCKED  | 已发布套餐计费周期不可修改 |
+|          500 | INTERNAL_ERROR             | 服务端异常                 |
+| 无 HTTP 响应 | NETWORK_ERROR              | 网络连接异常               |
 
 其中，订阅关联相关错误码在 V1.1 才需要实现。前端应根据稳定错误码映射提示信息，而不是通过匹配服务端 message 文本来决定业务行为。
 
@@ -181,44 +181,44 @@ Mock 模拟独立服务端行为。即使前端遗漏某个校验，Mock 也应�
 
 建议初始数据规模如下。
 
-| 领域数据 | 数量 | 目的 |
-|---|---:|---|
-| ACTIVE 客户 | 24 | 验证分页及正常操作 |
-| INACTIVE 客户 | 6 | 验证状态筛选 |
-| DRAFT 套餐 | 2 | 验证编辑、发布、删除 |
-| PUBLISHED 套餐 | 3 | 验证已发布规则 |
-| ARCHIVED 套餐 | 1 | 验证归档限制 |
-| 订阅记录 | 0 | MVP 不实现订阅 |
+| 领域数据       | 数量 | 目的                 |
+| -------------- | ---: | -------------------- |
+| ACTIVE 客户    |   24 | 验证分页及正常操作   |
+| INACTIVE 客户  |    6 | 验证状态筛选         |
+| DRAFT 套餐     |    2 | 验证编辑、发布、删除 |
+| PUBLISHED 套餐 |    3 | 验证已发布规则       |
+| ARCHIVED 套餐  |    1 | 验证归档限制         |
+| 订阅记录       |    0 | MVP 不实现订阅       |
 
 所有 Seed 数据应为虚构数据，使用稳定 ID 和确定性的时间字段，方便自动化测试引用。
 
 ## 10.4 Mock 场景设计
 
-| 场景编号 | 场景 | 验证目标 |
-|---|---|---|
-| MOCK-001 | 正常查询 | 列表及分页 |
-| MOCK-002 | 空数据 | Empty State |
-| MOCK-003 | 固定请求延迟 | Loading State |
-| MOCK-004 | 服务端异常 | Error State |
-| MOCK-005 | 邮箱重复 | 表单业务错误 |
-| MOCK-006 | 非法状态迁移 | 领域规则 |
-| MOCK-007 | 资源不存在 | 404 处理 |
-| MOCK-008 | 网络异常 | 重试能力 |
-| MOCK-009 | 删除最后一页最后一条数据 | 分页修正 |
-| MOCK-010 | 数据重置 | 测试可重复性 |
+| 场景编号 | 场景                     | 验证目标      |
+| -------- | ------------------------ | ------------- |
+| MOCK-001 | 正常查询                 | 列表及分页    |
+| MOCK-002 | 空数据                   | Empty State   |
+| MOCK-003 | 固定请求延迟             | Loading State |
+| MOCK-004 | 服务端异常               | Error State   |
+| MOCK-005 | 邮箱重复                 | 表单业务错误  |
+| MOCK-006 | 非法状态迁移             | 领域规则      |
+| MOCK-007 | 资源不存在               | 404 处理      |
+| MOCK-008 | 网络异常                 | 重试能力      |
+| MOCK-009 | 删除最后一页最后一条数据 | 分页修正      |
+| MOCK-010 | 数据重置                 | 测试可重复性  |
 
 不建议默认随机制造请求失败，否则会导致演示和自动化测试结果不稳定。异常场景应该能够通过明确的测试设置触发。
 
 ## 10.5 不同环境下的 Mock 策略
 
-| 环境 | 数据策略 |
-|---|---|
-| 本地开发 | MSW + 可持久化数据 |
-| 在线演示 | MSW + LocalStorage |
-| 单元测试 | 纯函数及独立测试数据 |
-| 组件集成测试 | MSW + 隔离内存数据 |
-| E2E 测试 | MSW + 独立浏览器上下文、固定 Seed |
-| 未来生产环境 | 关闭 Mock，接入真实 API |
+| 环境         | 数据策略                          |
+| ------------ | --------------------------------- |
+| 本地开发     | MSW + 可持久化数据                |
+| 在线演示     | MSW + LocalStorage                |
+| 单元测试     | 纯函数及独立测试数据              |
+| 组件集成测试 | MSW + 隔离内存数据                |
+| E2E 测试     | MSW + 独立浏览器上下文、固定 Seed |
+| 未来生产环境 | 关闭 Mock，接入真实 API           |
 
 项目需要提供明确的数据重置能力，使面试官可以恢复到初始演示状态。
 
