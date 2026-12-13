@@ -68,32 +68,32 @@ erDiagram
 
 ### Customer Entity
 
-| 属性        | 数据类型          | 业务含义     |
-| ----------- | ----------------- | ------------ |
-| id          | UUID              | 客户唯一标识 |
-| name        | string            | 企业名称     |
-| contactName | string            | 联系人姓名   |
-| email       | string            | 联系邮箱     |
-| phone       | string / optional | 联系电话     |
-| status      | CustomerStatus    | 当前客户状态 |
-| remark      | string / optional | 运营备注     |
-| createdAt   | ISO 8601          | 创建时间     |
-| updatedAt   | ISO 8601          | 更新时间     |
+| 属性        | 数据类型                 | 业务含义     |
+| ----------- | ------------------------ | ------------ |
+| id          | UUID                     | 客户唯一标识 |
+| name        | string                   | 企业名称     |
+| contactName | string                   | 联系人姓名   |
+| email       | string                   | 联系邮箱     |
+| phone       | string / null / optional | 联系电话     |
+| status      | CustomerStatus           | 当前客户状态 |
+| remark      | string / null / optional | 运营备注     |
+| createdAt   | ISO 8601                 | 创建时间     |
+| updatedAt   | ISO 8601                 | 更新时间     |
 
 ### Plan Entity
 
-| 属性         | 数据类型          | 业务含义         |
-| ------------ | ----------------- | ---------------- |
-| id           | UUID              | 套餐唯一标识     |
-| name         | string            | 套餐名称         |
-| description  | string / optional | 套餐描述         |
-| priceMinor   | integer           | 最小货币单位价格 |
-| currency     | USD               | 货币类型         |
-| billingCycle | BillingCycle      | 计费周期         |
-| features     | string[]          | 套餐权益列表     |
-| status       | PlanStatus        | 套餐生命周期状态 |
-| createdAt    | ISO 8601          | 创建时间         |
-| updatedAt    | ISO 8601          | 更新时间         |
+| 属性         | 数据类型                 | 业务含义         |
+| ------------ | ------------------------ | ---------------- |
+| id           | UUID                     | 套餐唯一标识     |
+| name         | string                   | 套餐名称         |
+| description  | string / null / optional | 套餐描述         |
+| priceMinor   | integer                  | 最小货币单位价格 |
+| currency     | USD                      | 货币类型         |
+| billingCycle | BillingCycle             | 计费周期         |
+| features     | string[]                 | 套餐权益列表     |
+| status       | PlanStatus               | 套餐生命周期状态 |
+| createdAt    | ISO 8601                 | 创建时间         |
+| updatedAt    | ISO 8601                 | 更新时间         |
 
 **金额在领域模型和 API 中使用整数最小货币单位存储，而不是直接使用 JavaScript 浮点数。**
 
@@ -209,3 +209,7 @@ Customer 为企业客户而非登录用户；Plan 为套餐定义；Subscription
 本文件是 BR 编号、实体和状态机的权威来源。规格引用 BR 编号，不独立重定义领域规则。原始总体方案中的一般删除约束由本 Phase 0 的版本标记细化：订阅关联校验在 V1.1 生效。
 
 预留订阅的具体状态枚举、套餐调整和到期策略尚未定义，留待 SPEC-003；不得据此实现订阅接口。
+
+## Phase2协议进展
+
+实体HTTP表示以 [OpenAPI](../../contracts/openapi.yaml) 为准；BR编号和版本边界不变。空值语义采用ADR-021。订阅规则仍仅预留，不在Mock中实现。

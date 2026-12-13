@@ -1,0 +1,3 @@
+import { apiConfig } from './config';
+import { createApiClient } from './client';
+export const apiClient = createApiClient({ baseUrl: apiConfig.baseUrl });

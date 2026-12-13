@@ -220,3 +220,7 @@ flowchart TD
 MVP 交付全部 P0 需求。CUS-010、CUS-011、PLN-010 为 P1，不阻塞首版；CUS-012、订阅模块为 V1.1。订阅相关规则只保留设计，不在 MVP 中模拟订阅业务。详情功能是 P0，但公共 DetailDrawer 是 P1，可先使用 Ant Design 原生容器。
 
 需求变更应先更新本 PRD，再同步领域、API 设计和功能验收；不得默默扩大到邮箱搜索、认证、Dashboard 或真实计费。
+
+## Phase2协议对齐
+
+可选文本phone/remark/description采用缺失不修改、null清空语义（ADR-021）。HTTP字段、状态及错误以正式OpenAPI为准；不改变本文件的业务范围和需求编号。

@@ -23,3 +23,7 @@
 编辑时资源已被删除返回 CUSTOMER_NOT_FOUND；字段边界和邮箱格式由 UI 与 Mock 分别校验；空态、请求延迟、500、断网与重复邮箱均采用确定性场景。客户日期范围、自定义排序为 P1；名称搜索不自动扩展到邮箱。
 
 关联：[验收与完整 P0 追踪](acceptance.md)、[通用 AC](../README.md)。
+
+## Phase2协议对齐
+
+可选文本phone/remark/description采用缺失不修改、null清空语义（ADR-021）。HTTP字段、状态及错误以正式OpenAPI为准；不改变本文件的业务范围和需求编号。

@@ -264,15 +264,15 @@ MVP 不强制引入 Zustand。当跨页面的客户端状态出现明确需求�
 
 ## 8.4 Query Key 设计规范
 
-| 查询场景         | Query Key 逻辑结构              |
-| ---------------- | ------------------------------- |
-| 所有客户相关查询 | customers                       |
-| 客户列表         | customers / list / queryParams  |
-| 客户详情         | customers / detail / customerId |
-| 所有套餐相关查询 | plans                           |
-| 套餐列表         | plans / list / queryParams      |
-| 套餐详情         | plans / detail / planId         |
-| 可用套餐选项     | plans / options / published     |
+| 查询场景         | Query Key 逻辑结构                   |
+| ---------------- | ------------------------------------ |
+| 所有客户相关查询 | customers                            |
+| 客户列表         | customers / lists / normalizedParams |
+| 客户详情         | customers / details / customerId     |
+| 所有套餐相关查询 | plans                                |
+| 套餐列表         | plans / lists / normalizedParams     |
+| 套餐详情         | plans / details / planId             |
+| 可用套餐选项     | plans / options / published          |
 
 每个领域维护自己的 Query Key Factory。不允许在不同组件中随意拼接 Query Key，也不能遗漏会影响查询结果的筛选参数。
 
@@ -330,3 +330,5 @@ sequenceDiagram
 架构决策参见 [ADR Collection](adr/README.md)，规则见 [Engineering Standards](../engineering/standards.md)。Mock 是可替换网络边界，不是 Shared HTTP Client 对 Mock 模块的直接依赖；由应用启动阶段按环境决定是否启用拦截。生产 Feature 不导入 Mock。
 
 目标源码目录只定义职责，不在本阶段创建源码文件。具体依赖版本、Node / pnpm 版本、构建和检测工具兼容性待 Phase 1 确认并锁定。
+
+Phase2已实现的Query参数、键与重试细节见 [Query协作](query-integration.md)，后续实现以该活动文档及代码为准。

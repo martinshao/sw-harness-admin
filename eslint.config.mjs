@@ -8,6 +8,8 @@ export default tseslint.config(
   {
     ignores: [
       'dist/**',
+      'src/shared/api/generated/validators.js',
+      'public/mockServiceWorker.js',
       'coverage/**',
       'playwright-report/**',
       'test-results/**',

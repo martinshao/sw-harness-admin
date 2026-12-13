@@ -4,6 +4,9 @@
 
 ### Added
 
+- Phase2：13个OpenAPI操作、生成类型/预编译验证器、openapi-fetch Client、ApiError、MSW服务/仓储/持久化与Query协作。
+- 新增契约、静态API与漂移门禁，API Skill/工作流/ADR-013—021，正式SPEC-000A台账与独立审查。
+
 - Phase 1：SPEC-000规格、24项台账、React应用外壳、严格类型与Lint、Vitest及Chromium测试、解析型架构守卫、最小Harness与CI配置。
 - 共享Skills、同步与HC-001—010一致性校验、状态交接和反馈机制。实际执行证据及未完成外部验收见SPEC-000。
 
@@ -15,4 +18,4 @@
 ### 尚未实施
 
 - 远程 CI、分支保护及真实双 Agent Smoke / Handoff 尚待验证。
-- 业务 CRUD、OpenAPI、API Client 与 Mock 留待后续阶段。
+- 业务CRUD页面、真实后端和双Runtime/远程验收仍待后续任务；API与Mock本地实现已落地。

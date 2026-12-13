@@ -1,4 +1,4 @@
-name: Foundation CI
+name: Engineering CI
 on:
   pull_request:
   push:
@@ -20,7 +20,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm verify
+      - name: Verify code, API contracts and harness
+        run: pnpm verify
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 15

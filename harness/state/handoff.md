@@ -1,14 +1,11 @@
-# SPEC-000 Handoff
+# SPEC-000A Handoff
 
-- Objective：Phase 1 项目基础工程与最小 Harness。
-- Git Reference：main，输入83a9108；本轮改动未提交，先检查实际 git status。
-- Completed：规格与24项台账、基础应用、质量工具、两种适配共享 Skills 和状态机制已写入，结果以 verification 为准。
-- Changed Files：src、tests、工程配置、harness、docs、specs 及项目导航；不含业务CRUD。
-- Decisions：固定运行时，不提前实现API或Mock；架构使用真实模块解析。
-- Verification / Failed Checks：[验证报告](../../specs/SPEC-000-project-foundation/verification.md)。
-- Remaining Work：核查当前台账，补齐远程CI与真实双Agent实测，未验证不得报通过。
-- Risks：缺少Claude Code CLI，远程运行未授权；不得把当前Codex会话作为双Agent交接证据。
-
-## 当前交接结论
-
-18项DONE，P1-012/018/020/021/023/024保留待验收。最终verify:all通过（6组件/集成、10守卫、2Chromium）。首先补Claude真实环境、独立编码与跨Agent续作、远程CI和保护策略证据，再恢复上游依赖验收；不要重新实现已有底座，也不要将当前未提交范围当作新commit。
+- Task / Objective：本轮明确授权的Phase2 API基础设施。
+- Git Reference：输入eaf2651，当前Phase2未提交，先核对实际git status。Phase1历史记录不代表当前Git状态。
+- Completed：13操作契约、4类生成资产、Client/ApiError、MSW浏览器和Node运行时、Store/Repository/Service、Feature API和Query Keys、107项API测试、第三Skill/工作流及增量门禁。
+- Changed Files：contracts、shared/api与lib、mocks、app启动、Feature API/model、tests、harness、API知识与CI；没有CRUD页面，没有修改Phase3参考输入。
+- Decisions：PATCH null清空（ADR-021）、价格安全整数边界、实际MSW3接口、预编译Ajv，不提供伪Node清浏览器命令。
+- Verification：[报告](../../specs/SPEC-000A-api-foundation/verification.md)。最终verify:all退出0，107 API、6 App、10守卫、4 Chromium。
+- Failed Checks：本地发现的失败均已修复并记录；剩余为真实双Runtime协作、远程CI与阶段基线缺证据。
+- Remaining：P2-027/028/029待外部验收；不重写已通过底座，不把独立Codex审查当两个Runtime。Phase3须新的业务任务。
+- Risks：未自动提交/推送/tag，无生产后台；保留真实包体提示及Phase1历史外部验收缺口。

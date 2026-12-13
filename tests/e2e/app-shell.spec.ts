@@ -24,6 +24,9 @@ test('keyboard skip navigation and narrow viewport remain usable', async ({
   page,
 }) => {
   await page.goto('/customers');
+  await expect(
+    page.getByRole('heading', { name: '客户管理', level: 1 }),
+  ).toBeVisible();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: '跳转到内容' })).toBeFocused();
   await page.keyboard.press('Enter');

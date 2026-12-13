@@ -6,7 +6,7 @@ description: Verify completed SaaS Hub changes against their acceptance criteria
 # verify-delivery
 
 1. 核查 Git 状态与 Diff，确认任务范围及关联验收。
-2. 运行 pnpm verify；影响应用交互或阶段交付时运行 pnpm verify:all，避免无理由重复已完成检查。
+2. API、契约、Mock或Client变更须包含pnpm contract:check（已纳入verify，避免重复整套测试）。运行 pnpm verify；影响应用交互或阶段交付时运行 pnpm verify:all，避免无理由重复已完成检查。
 3. 对照需求检查实际行为、架构边界与测试覆盖，不把命令成功当作全部业务验收。
 4. 记录每项命令、环境、退出码、通过 / 失败 / 未执行及原因；未知结果不算通过。
 5. 更新所属 tasks.md 与 verification.md；如仍需外部环境或真实 Agent 实测，标注阻塞 / 待验收，不标 DONE。

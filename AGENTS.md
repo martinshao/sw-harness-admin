@@ -2,7 +2,7 @@
 
 ## 项目与阶段
 
-React / TypeScript / Vite 单应用后台；当前执行 SPEC-000 基础工程，仅提供客户、套餐占位页。后续 API / Mock 和 CRUD 必须有对应实现任务，不能提前扩展。Phase 0 为设计来源，运行状态以实际证据为准。
+React / TypeScript / Vite 单应用后台；当前执行 SPEC-000A API基础设施，客户、套餐页面仍为占位。API / Mock按本轮授权落地；CRUD页面须后续业务Spec，不能提前扩展。Phase 0 为设计来源，运行状态以实际证据为准。
 
 ## 上下文发现
 
@@ -43,3 +43,9 @@ TanStack Query 拥有服务端状态，URL 管理已提交筛选与分页，表�
 ## 交接
 
 结束未完工作前更新所属 Spec 的任务台账、verification 与 [handoff](harness/state/handoff.md)。记录当前 Git 基线、修改范围、命令和结果、已知失败及下一步。新 Agent 先核查工作区与环境，不只相信历史“通过”。同一工作目录一次只由一个 Agent 修改。
+
+## API Engineering
+
+[OpenAPI](contracts/openapi.yaml) 是唯一HTTP协议源。使用生成类型与统一Client，不发明路径或字段，不手改生成DTO、操作清单和校验器。变更同步Service/Handler、调用方与测试，并按 [API规范](docs/engineering/api-standards.md) 和 [API工作流](harness/workflows/api-development.md) 进行兼容性判断。
+
+API任务使用 [design-api-contract](harness/skills/design-api-contract/SKILL.md)；pnpm contract:check已纳入verify。生产Feature不导入Mock；Schema不能代替业务规则，未知测试业务请求必须失败。取消和超时独立处理，Mutation不自动重试。

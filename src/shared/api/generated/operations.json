@@ -1,0 +1,410 @@
+[
+  {
+    "path": "/customers",
+    "method": "GET",
+    "id": "listCustomers",
+    "parameters": [
+      {
+        "name": "page",
+        "in": "query",
+        "description": "page query parameter",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        }
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "description": "pageSize query parameter",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        }
+      },
+      {
+        "name": "keyword",
+        "in": "query",
+        "description": "keyword query parameter",
+        "schema": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        }
+      },
+      {
+        "name": "status",
+        "in": "query",
+        "description": "status query parameter",
+        "schema": {
+          "$ref": "#/components/schemas/CustomerStatus"
+        }
+      },
+      {
+        "name": "sortBy",
+        "in": "query",
+        "description": "sortBy query parameter",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "createdAt"
+          ],
+          "default": "createdAt"
+        }
+      },
+      {
+        "name": "sortOrder",
+        "in": "query",
+        "description": "sortOrder query parameter",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "default": "desc"
+        }
+      }
+    ],
+    "body": null,
+    "responses": {
+      "200": "CustomerPage",
+      "400": "ApiError",
+      "500": "ApiError"
+    }
+  },
+  {
+    "path": "/customers",
+    "method": "POST",
+    "id": "createCustomer",
+    "parameters": [],
+    "body": "CreateCustomerRequest",
+    "responses": {
+      "201": "Customer",
+      "400": "ApiError",
+      "409": "ApiError",
+      "500": "ApiError"
+    }
+  },
+  {
+    "path": "/customers/{id}",
+    "method": "GET",
+    "id": "getCustomer",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "Resource UUID",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "body": null,
+    "responses": {
+      "200": "Customer",
+      "400": "ApiError",
+      "404": "ApiError",
+      "500": "ApiError"
+    }
+  },
+  {
+    "path": "/customers/{id}",
+    "method": "PATCH",
+    "id": "updateCustomer",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "Resource UUID",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "body": "UpdateCustomerRequest",
+    "responses": {
+      "200": "Customer",
+      "400": "ApiError",
+      "404": "ApiError",
+      "409": "ApiError",
+      "500": "ApiError"
+    }
+  },
+  {
+    "path": "/customers/{id}",
+    "method": "DELETE",
+    "id": "deleteCustomer",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "Resource UUID",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "body": null,
+    "responses": {
+      "204": null,
+      "400": "ApiError",
+      "404": "ApiError",
+      "500": "ApiError"
+    }
+  },
+  {
+    "path": "/customers/{id}/status",
+    "method": "PATCH",
+    "id": "updateCustomerStatus",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "Resource UUID",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "body": "UpdateCustomerStatusRequest",
+    "responses": {
+      "200": "Customer",
+      "400": "ApiError",
+      "404": "ApiError",
+      "500": "ApiError"
+    }
+  },
+  {
+    "path": "/plans",
+    "method": "GET",
+    "id": "listPlans",
+    "parameters": [
+      {
+        "name": "page",
+        "in": "query",
+        "description": "page query parameter",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        }
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "description": "pageSize query parameter",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        }
+      },
+      {
+        "name": "keyword",
+        "in": "query",
+        "description": "keyword query parameter",
+        "schema": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        }
+      },
+      {
+        "name": "status",
+        "in": "query",
+        "description": "status query parameter",
+        "schema": {
+          "$ref": "#/components/schemas/PlanStatus"
+        }
+      },
+      {
+        "name": "sortBy",
+        "in": "query",
+        "description": "sortBy query parameter",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "createdAt"
+          ],
+          "default": "createdAt"
+        }
+      },
+      {
+        "name": "sortOrder",
+        "in": "query",
+        "description": "sortOrder query parameter",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "default": "desc"
+        }
+      },
+      {
+        "name": "billingCycle",
+        "in": "query",
+        "description": "billingCycle query parameter",
+        "schema": {
+          "$ref": "#/components/schemas/BillingCycle"
+        }
+      }
+    ],
+    "body": null,
+    "responses": {
+      "200": "PlanPage",
+      "400": "ApiError",
+      "500": "ApiError"
+    }
+  },
+  {
+    "path": "/plans",
+    "method": "POST",
+    "id": "createPlan",
+    "parameters": [],
+    "body": "CreatePlanRequest",
+    "responses": {
+      "201": "Plan",
+      "400": "ApiError",
+      "500": "ApiError"
+    }
+  },
+  {
+    "path": "/plans/{id}",
+    "method": "GET",
+    "id": "getPlan",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "Resource UUID",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "body": null,
+    "responses": {
+      "200": "Plan",
+      "400": "ApiError",
+      "404": "ApiError",
+      "500": "ApiError"
+    }
+  },
+  {
+    "path": "/plans/{id}",
+    "method": "PATCH",
+    "id": "updatePlan",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "Resource UUID",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "body": "UpdatePlanRequest",
+    "responses": {
+      "200": "Plan",
+      "400": "ApiError",
+      "404": "ApiError",
+      "409": "ApiError",
+      "500": "ApiError"
+    }
+  },
+  {
+    "path": "/plans/{id}",
+    "method": "DELETE",
+    "id": "deletePlan",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "Resource UUID",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "body": null,
+    "responses": {
+      "204": null,
+      "400": "ApiError",
+      "404": "ApiError",
+      "409": "ApiError",
+      "500": "ApiError"
+    }
+  },
+  {
+    "path": "/plans/{id}/publish",
+    "method": "POST",
+    "id": "publishPlan",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "Resource UUID",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "body": null,
+    "responses": {
+      "200": "Plan",
+      "400": "ApiError",
+      "404": "ApiError",
+      "409": "ApiError",
+      "500": "ApiError"
+    }
+  },
+  {
+    "path": "/plans/{id}/archive",
+    "method": "POST",
+    "id": "archivePlan",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "Resource UUID",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "body": null,
+    "responses": {
+      "200": "Plan",
+      "400": "ApiError",
+      "404": "ApiError",
+      "409": "ApiError",
+      "500": "ApiError"
+    }
+  }
+]

@@ -7,3 +7,6 @@ test-results
 ref
 .agents/skills
 .claude/skills
+src/shared/api/generated
+contracts/generated/api.d.ts
+public/mockServiceWorker.js

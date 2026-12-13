@@ -1,2 +1,1065 @@
-# 接口契约占位；后续契约设计阶段再定义 OpenAPI 版本、schemas 和 paths。
-# 当前不是可供校验或代码生成使用的 OpenAPI 文档。
+openapi: 3.1.0
+info:
+  title: SaaS Hub API
+  version: 0.1.0
+  description: MVP customers and plans. Protocol canonical source; no
+    authentication in this prototype.
+  license:
+    name: UNLICENSED
+    identifier: UNLICENSED
+  contact:
+    name: SaaS Hub maintainers
+servers:
+  - url: /api/v1
+security: []
+tags:
+  - name: customers
+    description: Customer management
+  - name: plans
+    description: Plan lifecycle
+paths:
+  /customers:
+    get:
+      operationId: listCustomers
+      summary: listCustomers
+      description:
+        MVP listCustomers operation. Business invariants are enforced by
+        the service.
+      tags:
+        - customers
+      security: []
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerPage'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      parameters:
+        - name: page
+          in: query
+          description: page query parameter
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: pageSize
+          in: query
+          description: pageSize query parameter
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: keyword
+          in: query
+          description: keyword query parameter
+          schema:
+            type: string
+            minLength: 0
+            maxLength: 100
+        - name: status
+          in: query
+          description: status query parameter
+          schema:
+            $ref: '#/components/schemas/CustomerStatus'
+        - name: sortBy
+          in: query
+          description: sortBy query parameter
+          schema:
+            type: string
+            enum:
+              - createdAt
+            default: createdAt
+        - name: sortOrder
+          in: query
+          description: sortOrder query parameter
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+            default: desc
+    post:
+      operationId: createCustomer
+      summary: createCustomer
+      description:
+        MVP createCustomer operation. Business invariants are enforced by
+        the service.
+      tags:
+        - customers
+      security: []
+      responses:
+        '201':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Business conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCustomerRequest'
+  /customers/{id}:
+    get:
+      operationId: getCustomer
+      summary: getCustomer
+      description:
+        MVP getCustomer operation. Business invariants are enforced by the
+        service.
+      tags:
+        - customers
+      security: []
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Resource UUID
+          schema:
+            type: string
+            format: uuid
+    patch:
+      operationId: updateCustomer
+      summary: updateCustomer
+      description:
+        MVP updateCustomer operation. Business invariants are enforced by
+        the service.
+      tags:
+        - customers
+      security: []
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Business conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Resource UUID
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCustomerRequest'
+    delete:
+      operationId: deleteCustomer
+      summary: deleteCustomer
+      description:
+        MVP deleteCustomer operation. Business invariants are enforced by
+        the service.
+      tags:
+        - customers
+      security: []
+      responses:
+        '204':
+          description: No content
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Resource UUID
+          schema:
+            type: string
+            format: uuid
+  /customers/{id}/status:
+    patch:
+      operationId: updateCustomerStatus
+      summary: updateCustomerStatus
+      description: MVP updateCustomerStatus operation. Business invariants are
+        enforced by the service.
+      tags:
+        - customers
+      security: []
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Resource UUID
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCustomerStatusRequest'
+  /plans:
+    get:
+      operationId: listPlans
+      summary: listPlans
+      description: MVP listPlans operation. Business invariants are enforced by the service.
+      tags:
+        - plans
+      security: []
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlanPage'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      parameters:
+        - name: page
+          in: query
+          description: page query parameter
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: pageSize
+          in: query
+          description: pageSize query parameter
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: keyword
+          in: query
+          description: keyword query parameter
+          schema:
+            type: string
+            minLength: 0
+            maxLength: 100
+        - name: status
+          in: query
+          description: status query parameter
+          schema:
+            $ref: '#/components/schemas/PlanStatus'
+        - name: sortBy
+          in: query
+          description: sortBy query parameter
+          schema:
+            type: string
+            enum:
+              - createdAt
+            default: createdAt
+        - name: sortOrder
+          in: query
+          description: sortOrder query parameter
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+            default: desc
+        - name: billingCycle
+          in: query
+          description: billingCycle query parameter
+          schema:
+            $ref: '#/components/schemas/BillingCycle'
+    post:
+      operationId: createPlan
+      summary: createPlan
+      description:
+        MVP createPlan operation. Business invariants are enforced by the
+        service.
+      tags:
+        - plans
+      security: []
+      responses:
+        '201':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plan'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePlanRequest'
+  /plans/{id}:
+    get:
+      operationId: getPlan
+      summary: getPlan
+      description: MVP getPlan operation. Business invariants are enforced by the service.
+      tags:
+        - plans
+      security: []
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plan'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Resource UUID
+          schema:
+            type: string
+            format: uuid
+    patch:
+      operationId: updatePlan
+      summary: updatePlan
+      description:
+        MVP updatePlan operation. Business invariants are enforced by the
+        service.
+      tags:
+        - plans
+      security: []
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plan'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Business conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Resource UUID
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePlanRequest'
+    delete:
+      operationId: deletePlan
+      summary: deletePlan
+      description:
+        MVP deletePlan operation. Business invariants are enforced by the
+        service.
+      tags:
+        - plans
+      security: []
+      responses:
+        '204':
+          description: No content
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Business conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Resource UUID
+          schema:
+            type: string
+            format: uuid
+  /plans/{id}/publish:
+    post:
+      operationId: publishPlan
+      summary: publishPlan
+      description:
+        MVP publishPlan operation. Business invariants are enforced by the
+        service.
+      tags:
+        - plans
+      security: []
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plan'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Business conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Resource UUID
+          schema:
+            type: string
+            format: uuid
+  /plans/{id}/archive:
+    post:
+      operationId: archivePlan
+      summary: archivePlan
+      description:
+        MVP archivePlan operation. Business invariants are enforced by the
+        service.
+      tags:
+        - plans
+      security: []
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plan'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Business conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Resource UUID
+          schema:
+            type: string
+            format: uuid
+components:
+  schemas:
+    CustomerStatus:
+      type: string
+      enum:
+        - ACTIVE
+        - INACTIVE
+    PlanStatus:
+      type: string
+      enum:
+        - DRAFT
+        - PUBLISHED
+        - ARCHIVED
+    BillingCycle:
+      type: string
+      enum:
+        - MONTHLY
+        - YEARLY
+    Customer:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+        contactName:
+          type: string
+          minLength: 1
+          maxLength: 50
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type:
+            - string
+            - 'null'
+          maxLength: 32
+        remark:
+          type:
+            - string
+            - 'null'
+          maxLength: 500
+        status:
+          $ref: '#/components/schemas/CustomerStatus'
+        id:
+          type: string
+          format: uuid
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - contactName
+        - email
+        - status
+        - createdAt
+        - updatedAt
+      examples:
+        - id: 10000000-0000-4000-8000-000000000001
+          name: Example Labs
+          contactName: Alex
+          email: alex@example.test
+          status: ACTIVE
+          createdAt: 2026-01-01T00:00:00.000Z
+          updatedAt: 2026-01-01T00:00:00.000Z
+    Plan:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 50
+        description:
+          type:
+            - string
+            - 'null'
+          maxLength: 500
+        priceMinor:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        currency:
+          type: string
+          const: USD
+        billingCycle:
+          $ref: '#/components/schemas/BillingCycle'
+        features:
+          type: array
+          maxItems: 20
+          items:
+            type: string
+            minLength: 1
+            maxLength: 100
+        status:
+          $ref: '#/components/schemas/PlanStatus'
+        id:
+          type: string
+          format: uuid
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - priceMinor
+        - currency
+        - billingCycle
+        - features
+        - status
+        - createdAt
+        - updatedAt
+      examples:
+        - id: 20000000-0000-4000-8000-000000000001
+          name: Starter
+          priceMinor: 2999
+          currency: USD
+          billingCycle: MONTHLY
+          features:
+            - Team workspace
+          status: DRAFT
+          createdAt: 2026-01-01T00:00:00.000Z
+          updatedAt: 2026-01-01T00:00:00.000Z
+    CreateCustomerRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+        contactName:
+          type: string
+          minLength: 1
+          maxLength: 50
+        email:
+          type: string
+          minLength: 3
+          maxLength: 254
+          pattern: ^\s*[^\s@]+@[^\s@]+\.[^\s@]+\s*$
+        phone:
+          type:
+            - string
+            - 'null'
+          maxLength: 32
+        remark:
+          type:
+            - string
+            - 'null'
+          maxLength: 500
+        status:
+          $ref: '#/components/schemas/CustomerStatus'
+      required:
+        - name
+        - contactName
+        - email
+      examples:
+        - name: Example Labs
+          contactName: Alex
+          email: alex@example.test
+    UpdateCustomerRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+        contactName:
+          type: string
+          minLength: 1
+          maxLength: 50
+        email:
+          type: string
+          minLength: 3
+          maxLength: 254
+          pattern: ^\s*[^\s@]+@[^\s@]+\.[^\s@]+\s*$
+        phone:
+          type:
+            - string
+            - 'null'
+          maxLength: 32
+        remark:
+          type:
+            - string
+            - 'null'
+          maxLength: 500
+      minProperties: 1
+      examples:
+        - name: Example Updated
+    UpdateCustomerStatusRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        status:
+          $ref: '#/components/schemas/CustomerStatus'
+      required:
+        - status
+      examples:
+        - status: INACTIVE
+    CreatePlanRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 50
+        description:
+          type:
+            - string
+            - 'null'
+          maxLength: 500
+        priceMinor:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        currency:
+          type: string
+          const: USD
+        billingCycle:
+          $ref: '#/components/schemas/BillingCycle'
+        features:
+          type: array
+          maxItems: 20
+          items:
+            type: string
+            minLength: 1
+            maxLength: 100
+      required:
+        - name
+        - priceMinor
+        - currency
+        - billingCycle
+      examples:
+        - name: Starter
+          priceMinor: 2999
+          currency: USD
+          billingCycle: MONTHLY
+    UpdatePlanRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 50
+        description:
+          type:
+            - string
+            - 'null'
+          maxLength: 500
+        priceMinor:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        currency:
+          type: string
+          const: USD
+        billingCycle:
+          $ref: '#/components/schemas/BillingCycle'
+        features:
+          type: array
+          maxItems: 20
+          items:
+            type: string
+            minLength: 1
+            maxLength: 100
+      minProperties: 1
+      examples:
+        - priceMinor: 3999
+    CustomerPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Customer'
+        total:
+          type: integer
+          minimum: 0
+        page:
+          type: integer
+          minimum: 1
+        pageSize:
+          type: integer
+          minimum: 1
+          maximum: 100
+      required:
+        - items
+        - total
+        - page
+        - pageSize
+      examples:
+        - items:
+            - id: 10000000-0000-4000-8000-000000000001
+              name: Example Labs
+              contactName: Alex
+              email: alex@example.test
+              status: ACTIVE
+              createdAt: 2026-01-01T00:00:00.000Z
+              updatedAt: 2026-01-01T00:00:00.000Z
+          total: 1
+          page: 1
+          pageSize: 20
+    PlanPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Plan'
+        total:
+          type: integer
+          minimum: 0
+        page:
+          type: integer
+          minimum: 1
+        pageSize:
+          type: integer
+          minimum: 1
+          maximum: 100
+      required:
+        - items
+        - total
+        - page
+        - pageSize
+      examples:
+        - items:
+            - id: 20000000-0000-4000-8000-000000000001
+              name: Starter
+              priceMinor: 2999
+              currency: USD
+              billingCycle: MONTHLY
+              features:
+                - Team workspace
+              status: DRAFT
+              createdAt: 2026-01-01T00:00:00.000Z
+              updatedAt: 2026-01-01T00:00:00.000Z
+          total: 1
+          page: 1
+          pageSize: 20
+    FieldError:
+      type: object
+      additionalProperties: false
+      properties:
+        field:
+          type: string
+        message:
+          type: string
+      required:
+        - field
+        - message
+      examples:
+        - field: email
+          message: Invalid value
+    ApiError:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          enum:
+            - VALIDATION_ERROR
+            - CUSTOMER_NOT_FOUND
+            - PLAN_NOT_FOUND
+            - CUSTOMER_EMAIL_DUPLICATED
+            - PLAN_INVALID_TRANSITION
+            - PLAN_DELETE_FORBIDDEN
+            - PLAN_UPDATE_FORBIDDEN
+            - PLAN_BILLING_CYCLE_LOCKED
+            - INTERNAL_ERROR
+        message:
+          type: string
+        fieldErrors:
+          type: array
+          items:
+            $ref: '#/components/schemas/FieldError'
+        requestId:
+          type: string
+      required:
+        - code
+        - message
+      examples:
+        - code: VALIDATION_ERROR
+          message: Invalid request
+          fieldErrors:
+            - field: name
+              message: Required

@@ -27,3 +27,11 @@
 架构检查解析路径、重导出与字面量动态导入；非常量动态导入、网络调用绕行和领域语义需Review。基础敏感文件策略不替代专业Secret Scanning。项目指令不是Runtime权限，不扩大现有配置。
 
 远程CI、分支保护、真实Claude Code / Codex Smoke及跨Agent交接必须有执行证据，不能用当前会话代替。结果见 [验证](specs/SPEC-000-project-foundation/verification.md)、[兼容性](harness/evals/phase-1-compatibility.md)。
+
+## Phase2 API Harness
+
+[OpenAPI](contracts/openapi.yaml) 是唯一协议源。新增 [design-api-contract](harness/skills/design-api-contract/SKILL.md)、[API工作流](harness/workflows/api-development.md)、[变更模板](harness/templates/api-change.md)，verify-delivery已包含API验收。
+
+contract:check已纳入pnpm verify，执行OpenAPI lint、生成漂移/示例、API编译正反例与契约测试；生产Worker资源与生成校验器分别来自已锁定MSW与OpenAPI，不手改。生成JS和Worker不参与人工源码Lint/格式化，其完整性由对应生成和API门禁管理，不降低普通源码规范。
+
+三项Skill与references/assets一同同步到两个适配目录，HC检查新增API规范、契约、生成类型及工作流。CI沿用统一verify命令，不重复执行第二套API套件。实际阶段证据见 [SPEC-000A](specs/SPEC-000A-api-foundation/verification.md)，独立审查见 [Phase2 Review](harness/evals/phase-2-review.md)。

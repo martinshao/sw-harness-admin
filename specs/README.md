@@ -31,3 +31,5 @@
 AC-COM-001/002 通过组件结构审查和双模块集成测试证明实际复用；003—008 通过显式 Mock 场景和用户行为测试验证；009 由 E2E-003/009 验证；010 通过键盘交互与焦点测试验证。验收结果统一为“未执行”。禁止把文档中的计划测试名报告为已存在测试文件。
 
 原有 AC-CUS-001—006、AC-PLN-001—006 保留；新增编号及操作细节属于本轮整理补充。字段范围以 [PRD](../docs/product/prd.md) 为准；BR 以 [Domain Design](../docs/domain/domain-design.md) 为准；API 路径与错误见 [API & Mock Design](../docs/architecture/api-mock-design.md)。
+
+当前API基础设施见 [SPEC-000A](SPEC-000A-api-foundation/spec.md)，不占用业务SPEC-001/002/003编号。

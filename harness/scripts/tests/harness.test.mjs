@@ -11,7 +11,7 @@ test('current repository is a valid positive harness fixture', () =>
 test('rejects missing references, invalid frontmatter, broken commands and stale adapters', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'saas-harness-'));
   try {
-    for (const dir of ['harness', 'docs', 'specs'])
+    for (const dir of ['harness', 'docs', 'specs', 'src', 'public', 'tests'])
       fs.cpSync(path.join(process.cwd(), dir), path.join(root, dir), {
         recursive: true,
       });

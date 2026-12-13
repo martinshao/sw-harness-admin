@@ -1,6 +1,6 @@
 # 项目知识索引
 
-## 当前执行：Phase 1
+## 当前执行：Phase 2
 
 [SPEC-000 规格](../specs/SPEC-000-project-foundation/spec.md) · [计划](../specs/SPEC-000-project-foundation/plan.md) · [24项任务](../specs/SPEC-000-project-foundation/tasks.md) · [实际验证](../specs/SPEC-000-project-foundation/verification.md)。本轮用户已授权工程实施；下方 Phase 0 的未实现描述是设计整理当时状态，当前能力以 SPEC-000 证据为准。
 
@@ -12,10 +12,22 @@
 | 新模块 / 业务规则 | [领域设计](domain/domain-design.md)、[功能规格](../specs/README.md)                                                             |
 | React / 组件      | [组件](components/component-design.md)、[UI](design/ui-specification.md)、[标准](engineering/standards.md)                      |
 | 状态管理          | [前端架构 STATE 规则](architecture/frontend-architecture.md)                                                                    |
-| API / Mock        | [API 设计](architecture/api-mock-design.md)、[契约占位](../contracts/openapi.yaml)，实现留待 Phase 2                            |
+| API / Mock        | [API 设计](architecture/api-mock-design.md)、[契约占位](../contracts/openapi.yaml)，正式实现见SPEC-000A                         |
 | 架构 / 依赖       | [ADR](architecture/adr/README.md)、[实现映射](engineering/foundation.md)                                                        |
 | 测试 / 交付       | [标准](engineering/standards.md)、对应 acceptance、[DoD](engineering/definition-of-done.md)                                     |
 | 任务准备 / 恢复   | [工作流](../harness/workflows/development.md)、[活动任务](../harness/state/active-task.md)、[交接](../harness/state/handoff.md) |
+
+## API工程上下文
+
+当前授权执行 [SPEC-000A](../specs/SPEC-000A-api-foundation/spec.md)，[计划](../specs/SPEC-000A-api-foundation/plan.md)、[29项台账](../specs/SPEC-000A-api-foundation/tasks.md)、[实际验证](../specs/SPEC-000A-api-foundation/verification.md)。Phase1外部验收仍保留，当前任务授权允许推进API本地实现，不代表旧任务已通过。
+
+| API任务         | 权威上下文                                                                                                        |
+| --------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 使用/修改HTTP   | [OpenAPI](../contracts/openapi.yaml)、[API规范](engineering/api-standards.md)、[契约操作](../contracts/README.md) |
+| Mock与错误      | [请求架构](architecture/api-mock-design.md)、[BR](domain/domain-design.md)                                        |
+| DTO/表单/金额   | [数据模型](architecture/data-modeling.md)、对应Feature Spec                                                       |
+| Query与缓存     | [Query协作](architecture/query-integration.md)                                                                    |
+| 新增/破坏性变更 | [ADR-013—021](architecture/adr/README.md)、[API工作流](../harness/workflows/api-development.md)                   |
 
 ## Phase 0 工程设计基线
 
@@ -43,7 +55,7 @@
 - 补齐 CUS-001—009 与 PLN-001—009 的 P0 追踪；新增验收、组件接口细节、ADR 替代方案及 API 细节标为本轮整理补充，待评审，不冒充原文已确认内容。
 - MVP V1.0 为范围阶段名称，v0.1.0 为初始发布版本；未修改当前包版本或发布产品。
 - 订阅及其关联删除校验留待 V1.1；预留订阅状态枚举、到期与变更策略待 SPEC-003 设计。
-- [OpenAPI 文件](../contracts/openapi.yaml) 仍是占位。本轮没有生成或验证机器可读契约，后续 Phase 2 落地后成为协议唯一来源；DEL-007 是当前设计输入。
+- Phase0整理时OpenAPI仍是占位；现已由 [正式契约](../contracts/openapi.yaml) 与SPEC-000A替代，当前以其为协议唯一来源。
 - 依赖与 Node / pnpm 精确版本、库兼容性、运行性能、CI、架构检测和跨 Agent 执行均未验证。Phase 1 先建设基础工程，不直接越过契约阶段实现 CRUD。
 
 ## 文档交付检查与 Phase 0 退出条件
@@ -53,8 +65,8 @@
 - [x] 九项资产落盘并建立索引。
 - [x] 补齐两个模块全部 P0 的需求—验收—计划测试追踪。
 - [ ] 项目负责人完成设计评审并确认新增细节。
-- [ ] Phase 1 确认工具版本与工程可行性。
-- [ ] Phase 2 编写并验证 OpenAPI 契约，消除设计与协议差异。
+- [x] Phase 1 确认本地工具版本与工程可行性（不含远程/双Runtime验收）。
+- [x] Phase 2 编写并在本地验证OpenAPI、生成类型及契约测试，协议差异见ADR-021。
 
 文档整理完成不等于原文第十六节的全部退出条件已通过，不在本轮自动批准基线或开启实现。
 

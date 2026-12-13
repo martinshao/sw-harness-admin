@@ -15,6 +15,11 @@ export function checkHarness(root) {
     'CLAUDE.md',
     'docs/index.md',
     'docs/engineering/standards.md',
+    'docs/engineering/api-standards.md',
+    'contracts/openapi.yaml',
+    'contracts/generated/api.d.ts',
+    'harness/workflows/api-development.md',
+    'harness/templates/api-change.md',
     'harness/workflows/development.md',
     'harness/state/active-task.md',
     'harness/state/project-status.md',
@@ -67,7 +72,11 @@ export function checkHarness(root) {
         errors.push(`HC-003/006: broken link ${file} -> ${target}`);
     }
   }
-  for (const name of ['prepare-task', 'verify-delivery']) {
+  for (const name of [
+    'prepare-task',
+    'verify-delivery',
+    'design-api-contract',
+  ]) {
     const file = `harness/skills/${name}/SKILL.md`,
       body = read(file);
     try {
