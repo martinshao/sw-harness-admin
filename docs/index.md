@@ -2,7 +2,7 @@
 
 ## 开发操作指南
 
-[Codex 开发实战指南](engineering/codex-development-guide.md)：新模块输入、逐步操作、命令与产物、质量门禁、人工验收及跨会话交接。
+[Codex 开发实战指南 v2](engineering/codex-development-guide.md)：新模块输入模板、七项Skill用法、工单新模块完整示例、分阶段命令/产物、验收与报告、交接及质量保障体系。
 
 ## Phase 4 工程能力入口
 
