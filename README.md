@@ -4,9 +4,9 @@
 
 ## 当前状态
 
-Phase 2 API基础设施已落地：正式OpenAPI3.1、生成类型与预编译校验器、统一Client、MSW CRUD与状态机、内存/LocalStorage、Query协作和契约门禁。客户/套餐页面仍是占位，业务UI留待后续阶段。
+Phase 2 API基础设施已落地：正式OpenAPI3.1、生成类型与预编译校验器、统一Client、MSW CRUD与状态机、内存/LocalStorage、Query协作和契约门禁。Phase 3 客户页面已接入列表、搜索、筛选、排序、分页、增改详情、启停与删除；套餐仍为占位。
 
-当前任务与真实结果见 [SPEC-000A台账](specs/SPEC-000A-api-foundation/tasks.md)、[验证报告](specs/SPEC-000A-api-foundation/verification.md)。Phase1历史外部验收继续保留，不将本地配置当作远程CI或双Runtime验证。
+当前任务与真实结果见 [SPEC-001 台账](specs/SPEC-001-customers/tasks.md)、[验证报告](specs/SPEC-001-customers/verification.md)。Phase 2 历史证据保留在所属 Spec。Phase1历史外部验收继续保留，不将本地配置当作远程CI或双Runtime验证。
 
 ## 启动
 

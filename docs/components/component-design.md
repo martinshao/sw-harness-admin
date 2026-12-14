@@ -159,3 +159,7 @@ SearchForm 负责统一查询表单的布局、搜索和重置按钮，但不负
 | EmptyState    | description、action                                                         | P1 抽象，首版可复用原生 Empty                      |
 
 FormModal 的表单校验由领域表单提供，容器管理提交生命周期而不复制整套字段状态。DataTable 与 FormModal 必须在两个模块实际复用，不能只使用两个独立组件的相同名字作为复用证据。
+
+## Phase 3 实现入口
+
+现有客户模块公共候选与实际调用约束见 [Customers 模式](customer-patterns.md)。历史设计表不代表每个组件已实现；第二模块复用仍待验证。

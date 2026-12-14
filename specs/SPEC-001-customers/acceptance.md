@@ -48,7 +48,7 @@
 - **Then**：客户变为 INACTIVE，列表状态及操作入口同步更新。
 - 关联需求：CUS-009 / BR-CUS-002。
 
-## 本轮补充验收（全部待执行）
+## Phase 0 补充验收（执行证据见下方 Phase 3）
 
 | 编号       | Given                                                                           | When                             | Then                                                               |
 | ---------- | ------------------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------ |
@@ -61,7 +61,7 @@
 
 ## 全部 P0 需求追踪
 
-| 需求    | 规则 / 约束                            | 验收                   | 计划测试（未实现）       |
+| 需求    | 规则 / 约束                            | 验收                   | 测试追踪（见 Phase 3）   |
 | ------- | -------------------------------------- | ---------------------- | ------------------------ |
 | CUS-001 | PRD 列表与分页协议                     | AC-CUS-004             | E2E-003、列表集成        |
 | CUS-002 | URL / 分页协议                         | AC-CUS-004/005/007     | E2E-003/008/009          |
@@ -74,3 +74,24 @@
 | CUS-009 | BR-CUS-002                             | AC-CUS-006/009         | 状态单元与集成           |
 
 所有需求还需满足适用的 [AC-COM](../README.md)。CUS-010/011 为 P1，CUS-012 为 V1.1；不计入当前 P0 通过率。字段边界应覆盖下界、上界、越界及空值，不仅验证一条正常路径。
+
+## Phase 3 追加验收与执行索引
+
+原 AC-CUS-007—012 保留，不被 Phase 3 重建文档覆盖；同序号的 Phase 3 条目使用 P3 前缀。
+
+| 编号      | 行为                 | 自动验证入口                                         |
+| --------- | -------------------- | ---------------------------------------------------- |
+| P3-AC-007 | 分页保留筛选         | customers.spec.ts URL/末页场景                       |
+| P3-AC-008 | 完整只读详情         | customers.spec.ts CRUD                               |
+| P3-AC-009 | 查询错误、重试恢复   | customers.spec.ts failed editing                     |
+| P3-AC-010 | URL 刷新恢复         | customers.spec.ts URL 场景                           |
+| P3-AC-011 | 停用到启用           | customers.spec.ts CRUD                               |
+| P3-AC-012 | pending 防重复       | customer-form.test.tsx、customers.spec.ts slow save  |
+| P3-AC-013 | 编辑失败保留输入     | customers.spec.ts failed editing 与 stale regression |
+| P3-AC-014 | 末页唯一记录删除修正 | customers.spec.ts URL/末页场景                       |
+
+具体文件：[模型边界](../../src/features/customers/model/customer-model.test.ts)、[表单组件](../../tests/integration/customer-form.test.tsx)、[缓存 Hook](../../tests/integration/customer-cache.test.tsx)、[真实 UI + Client + 浏览器 MSW 集成/E2E](../../tests/e2e/customers.spec.ts)。每项 E2E 独立浏览器 context/固定 seed；Hook 每项新 QueryClient；MSW 原契约测试每项 reset store/handlers。
+
+P0 CUS-001—009 与 AC-CUS-001—012 对应自动证据在 [verification](verification.md)。AC-COM-003—010 本地验证；AC-COM-001/002 需要第二模块，当前不适用且不宣称通过。CUS-010 只使用既有创建时间排序；CUS-011 日期范围延期；订阅规则 BR-CUS-003/004 未验证。
+
+人工验收待执行：依次创建、冲突、编辑、详情、双向启停、删除取消/确认、筛选分页刷新、窄屏键盘导航；不能将自动命令通过替代人工签收。

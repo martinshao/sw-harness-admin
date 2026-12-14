@@ -1,12 +1,12 @@
 # Feature Specifications
 
-基础工程先执行 [SPEC-000](SPEC-000-project-foundation/spec.md)，状态见 [工程任务台账](SPEC-000-project-foundation/tasks.md)。DEL-009 保留为业务设计入口，当前没有CRUD。
+基础工程先执行 [SPEC-000](SPEC-000-project-foundation/spec.md)，状态见 [工程任务台账](SPEC-000-project-foundation/tasks.md)。DEL-009 保留为业务设计入口；Phase 3 客户 CRUD 已落地，当前以 [SPEC-001 台账](SPEC-001-customers/tasks.md) 与 [验证](SPEC-001-customers/verification.md) 为准，套餐仍占位。
 
 > 交付物：DEL-009 · 基线：P0-DESIGN-001 / v0.1 · 整理日期：2026-12-11
 > 状态：正式设计资产已落盘，待人工评审；未实现、未进行运行验证。负责人：待指定。
 > 输入：[SaaS-Hub-Phase-0.md](../ref/SaaS-Hub-Phase-0.md)；输入 SHA-256：`c45be5356ea5c526e5df4554dca5616edfc8044e43925dbc844bf048c5eadeaf`。
 
-本交付物按模块组织，每个模块包含 requirement、spec、acceptance；P0 不含订阅和导出。所有测试均为计划，当前没有实现或通过证据。
+本交付物按模块组织，每个模块包含 requirement、spec、acceptance；P0 不含订阅和导出。历史 Phase 0 测试为计划；实际实现与结果由各 Spec 的 verification 记录。
 
 - [客户需求](SPEC-001-customers/requirement.md) · [客户规格](SPEC-001-customers/spec.md) · [客户验收与追踪](SPEC-001-customers/acceptance.md)
 - [套餐需求](SPEC-002-plans/requirement.md) · [套餐规格](SPEC-002-plans/spec.md) · [套餐验收与追踪](SPEC-002-plans/acceptance.md)

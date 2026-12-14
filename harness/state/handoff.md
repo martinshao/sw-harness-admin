@@ -1,11 +1,12 @@
-# SPEC-000A Handoff
+# SPEC-001 Handoff
 
-- Task / Objective：本轮明确授权的Phase2 API基础设施。
-- Git Reference：输入eaf2651，当前Phase2未提交，先核对实际git status。Phase1历史记录不代表当前Git状态。
-- Completed：13操作契约、4类生成资产、Client/ApiError、MSW浏览器和Node运行时、Store/Repository/Service、Feature API和Query Keys、107项API测试、第三Skill/工作流及增量门禁。
-- Changed Files：contracts、shared/api与lib、mocks、app启动、Feature API/model、tests、harness、API知识与CI；没有CRUD页面，没有修改Phase3参考输入。
-- Decisions：PATCH null清空（ADR-021）、价格安全整数边界、实际MSW3接口、预编译Ajv，不提供伪Node清浏览器命令。
-- Verification：[报告](../../specs/SPEC-000A-api-foundation/verification.md)。最终verify:all退出0，107 API、6 App、10守卫、4 Chromium。
-- Failed Checks：本地发现的失败均已修复并记录；剩余为真实双Runtime协作、远程CI与阶段基线缺证据。
-- Remaining：P2-027/028/029待外部验收；不重写已通过底座，不把独立Codex审查当两个Runtime。Phase3须新的业务任务。
-- Risks：未自动提交/推送/tag，无生产后台；保留真实包体提示及Phase1历史外部验收缺口。
+- Objective：按用户授权落地 Phase 3 客户管理，不扩展套餐/订阅/API 协议。
+- Git Reference：aed99d7 / main，当前工作区含本轮未提交变更；恢复先核对实际 git status，不直接相信本文件。
+- Implementation：Customer Feature 页面/表单/详情/查询、Query Hooks、纯规则与 URL；六个 Shared 候选；测试与工程文档。不改生成 DTO、Mock、依赖版本或门禁。
+- Decisions：[计划](../../specs/SPEC-001-customers/plan.md)、[组件约束](../../docs/components/customer-patterns.md)。编辑草稿不随后台错误卸载；写入与刷新失败分开；不确定写入先核实；取消迟到详情请求。
+- Verification：[实际报告](../../specs/SPEC-001-customers/verification.md) 与 [独立审查](../../specs/SPEC-001-customers/review.md)。最终 pnpm verify:all 退出 0（31 应用、107 契约、10 守卫、13 Chromium）；后续新变更仍须重新验证。
+- Remaining：人工验收、远程 CI、真实 Claude Code 执行、获授权后的提交/阶段 Tag；Phase 1/2 原外部阻塞继续保留。本地 Codex 不是双 Runtime 证据。
+- Risks：Vite 主包大于 500kB 提示保留；公共候选未跨第二业务模块验证，日期筛选/导出/邮箱搜索/订阅规则延期。
+- Next：先检查 [台账](../../specs/SPEC-001-customers/tasks.md) 和实际环境，完成剩余验收；Phase 4 根据 [复盘](../../specs/SPEC-001-customers/retrospective.md) 提取真实模式，不生成未经验证的通用 CRUD DSL。
+
+- Failed Checks：本轮中间失败及修复见验证报告；最终无剩余本地失败，独立复审全部关闭。远程 CI、人工签收、Claude Code 执行和阶段基线仍缺外部证据。

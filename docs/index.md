@@ -1,6 +1,10 @@
 # 项目知识索引
 
-## 当前执行：Phase 2
+## 当前执行：Phase 3
+
+[客户任务](../specs/SPEC-001-customers/tasks.md) · [计划](../specs/SPEC-001-customers/plan.md) · [验收](../specs/SPEC-001-customers/acceptance.md) · [验证](../specs/SPEC-001-customers/verification.md) · [组件候选](components/customer-patterns.md)。客户 CRUD 为本轮授权范围，套餐仍占位，API/Mock 底座不扩展。
+
+## 已有工程基线
 
 [SPEC-000 规格](../specs/SPEC-000-project-foundation/spec.md) · [计划](../specs/SPEC-000-project-foundation/plan.md) · [24项任务](../specs/SPEC-000-project-foundation/tasks.md) · [实际验证](../specs/SPEC-000-project-foundation/verification.md)。本轮用户已授权工程实施；下方 Phase 0 的未实现描述是设计整理当时状态，当前能力以 SPEC-000 证据为准。
 
@@ -19,7 +23,7 @@
 
 ## API工程上下文
 
-当前授权执行 [SPEC-000A](../specs/SPEC-000A-api-foundation/spec.md)，[计划](../specs/SPEC-000A-api-foundation/plan.md)、[29项台账](../specs/SPEC-000A-api-foundation/tasks.md)、[实际验证](../specs/SPEC-000A-api-foundation/verification.md)。Phase1外部验收仍保留，当前任务授权允许推进API本地实现，不代表旧任务已通过。
+已有 API 基础设施见 [SPEC-000A](../specs/SPEC-000A-api-foundation/spec.md)，[计划](../specs/SPEC-000A-api-foundation/plan.md)、[29项台账](../specs/SPEC-000A-api-foundation/tasks.md)、[实际验证](../specs/SPEC-000A-api-foundation/verification.md)。Phase1外部验收仍保留，当前任务授权允许推进API本地实现，不代表旧任务已通过。
 
 | API任务         | 权威上下文                                                                                                        |
 | --------------- | ----------------------------------------------------------------------------------------------------------------- |

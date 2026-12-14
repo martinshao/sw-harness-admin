@@ -1,8 +1,43 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderApp } from '../utils/render-with-providers';
 import { createTestQueryClient } from '../utils/create-test-query-client';
+
+// Navigation tests isolate the shell; API behavior uses real Client/MSW in E2E.
+vi.mock('@/features/customers/api/customers.api', async (importOriginal) => {
+  const actual =
+    await importOriginal<
+      typeof import('@/features/customers/api/customers.api')
+    >();
+  return {
+    ...actual,
+    createCustomersApi: () => ({
+      ...actual.createCustomersApi(),
+      list: () =>
+        Promise.resolve({ items: [], total: 0, page: 1, pageSize: 20 }),
+    }),
+  };
+});
+const unexpectedRequests: string[] = [];
+beforeEach(() => {
+  unexpectedRequests.length = 0;
+  vi.spyOn(globalThis, 'fetch').mockImplementation((input) => {
+    unexpectedRequests.push(
+      typeof input === 'string'
+        ? input
+        : input instanceof URL
+          ? input.href
+          : input.url,
+    );
+    return Promise.reject(
+      new Error('Unexpected network request in shell-only test'),
+    );
+  });
+});
+afterEach(() => {
+  expect(unexpectedRequests).toEqual([]);
+});
 
 describe('Application foundation', () => {
   it('P1-T01: mounts the production App entry with browser router', async () => {

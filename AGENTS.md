@@ -2,7 +2,7 @@
 
 ## 项目与阶段
 
-React / TypeScript / Vite 单应用后台；当前执行 SPEC-000A API基础设施，客户、套餐页面仍为占位。API / Mock按本轮授权落地；CRUD页面须后续业务Spec，不能提前扩展。Phase 0 为设计来源，运行状态以实际证据为准。
+React / TypeScript / Vite 单应用后台；当前执行 SPEC-001 客户管理，复用 SPEC-000A API基础设施；套餐页面仍占位。客户 CRUD 按本轮授权落地，不扩展套餐、订阅或新 HTTP 协议。Phase 0 为设计来源，运行状态以实际证据为准。
 
 ## 上下文发现
 

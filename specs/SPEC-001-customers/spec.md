@@ -27,3 +27,7 @@
 ## Phase2协议对齐
 
 可选文本phone/remark/description采用缺失不修改、null清空语义（ADR-021）。HTTP字段、状态及错误以正式OpenAPI为准；不改变本文件的业务范围和需求编号。
+
+## Phase 3 授权实施更新
+
+用户已授权本模块落地；历史页首“未实现”是 Phase 0 设计整理时状态。当前实现、计划和证据以 [任务](tasks.md)、[实施计划](plan.md)、[验证](verification.md) 为准。创建时间排序沿用现有契约；日期范围筛选延期。

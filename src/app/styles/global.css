@@ -89,3 +89,74 @@ button:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+.customers-panel {
+  background: white;
+  border: 1px solid #dbe1e9;
+  border-radius: 8px;
+  padding: 24px;
+  min-width: 0;
+}
+.customers-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.customers-toolbar h2.ant-typography {
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+.search-form {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px;
+  background: #f7f9fc;
+  border-radius: 6px;
+  margin-bottom: 24px;
+}
+.search-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  width: 220px;
+}
+.search-field .ant-select {
+  width: 100%;
+}
+.customer-name.ant-btn {
+  padding: 0;
+  height: auto;
+  text-align: left;
+  white-space: normal;
+  font-weight: 500;
+}
+.customers-panel > .ant-alert {
+  margin-bottom: 16px;
+}
+.ant-drawer-body {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .customers-panel {
+    padding: 16px;
+  }
+  .search-form {
+    padding: 12px;
+  }
+  .search-field {
+    width: 100%;
+  }
+}
+@media (max-width: 991px) {
+  .sidebar .ant-layout-sider-zero-width-trigger {
+    top: 12px;
+  }
+  .app-header {
+    padding-left: 56px;
+  }
+}

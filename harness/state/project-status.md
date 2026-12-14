@@ -1,11 +1,11 @@
 # Project Status
 
-Phase2本地结果：26 DONE、1 IN_REVIEW、2 BLOCKED；verify:all通过（107 API、6 App、10守卫、4 Chromium）。阶段外部验收未关闭，详见SPEC-000A报告。
+当前：Phase 3 / SPEC-001 客户管理，本地实现与最终 verify:all 通过，人工验收未签收。状态唯一来源 [任务](../../specs/SPEC-001-customers/tasks.md)，证据见 [验证](../../specs/SPEC-001-customers/verification.md)。
 
-当前阶段：Phase 2 / SPEC-000A。目标：正式契约、Client、Mock、Query及API门禁；页面仍无业务CRUD。
+客户 CUS-001—009、已有创建时间排序和公共组件候选已落地；套餐仍占位。Phase 4 输入见 [复盘](../../specs/SPEC-001-customers/retrospective.md)。不提前宣称第二模块复用、日期范围筛选或订阅关联规则。
 
-已完成里程碑：Phase 0 设计资产落盘，输入基线83a9108。Phase 1 本地底座和聚合验证完成，阶段外部验收未完成，实际任务状态以 [tasks](../../specs/SPEC-000-project-foundation/tasks.md) 为准，验证见 [verification](../../specs/SPEC-000-project-foundation/verification.md)。
+历史 Phase 2 本地结果：26 DONE、1 IN_REVIEW、2 BLOCKED，证据保留在 [API 验证](../../specs/SPEC-000A-api-foundation/verification.md)。Phase 1、2 的远程 CI、双 Runtime 与阶段基线缺口不被本轮覆盖。
 
-下一阶段：Phase 2 契约及 Mock；不能在外部验收未完成时宣称 Phase 1 全部完成。
+运行环境 Node24.15.0 / pnpm11.5.2。本轮为 Codex 实施及独立 Codex 只读审查；未发现 Claude CLI，不伪造 Claude Code 运行记录。不自动提交、推送或创建阶段 Tag。
 
-用户本轮已明确授权Phase2落地；当前状态见 [API任务](../../specs/SPEC-000A-api-foundation/tasks.md)，不覆盖Phase1外部验收缺口。
+本轮最终证据：31 应用、107 契约、10 守卫、13 Chromium，完整命令退出 0；尚无远程 CI 与人工签收证据。

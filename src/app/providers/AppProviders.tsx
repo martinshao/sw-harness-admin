@@ -22,6 +22,7 @@ export function AppProviders({
     <ErrorBoundary>
       <ConfigProvider
         locale={zhCN}
+        button={{ autoInsertSpace: false }}
         theme={{
           token: {
             colorPrimary: '#2458a6',
