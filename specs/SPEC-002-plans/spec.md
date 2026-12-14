@@ -27,4 +27,8 @@
 
 ## Phase2协议对齐
 
-可选文本phone/remark/description采用缺失不修改、null清空语义（ADR-021）。HTTP字段、状态及错误以正式OpenAPI为准；不改变本文件的业务范围和需求编号。
+套餐description采用缺失不修改、null清空语义（ADR-021）。HTTP字段、状态及错误以正式OpenAPI为准；不改变本文件的业务范围和需求编号。
+
+## 本轮实施
+
+Phase4优先任务同时授权最小套餐P0；当前方案见 [计划](plan.md)、[台账入口](tasks.md)、[验证](verification.md)。头部“未实现”保留为Phase0历史状态，不代表当前结论。

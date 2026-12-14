@@ -19,6 +19,18 @@ vi.mock('@/features/customers/api/customers.api', async (importOriginal) => {
     }),
   };
 });
+vi.mock('@/features/plans/api/plans.api', async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import('@/features/plans/api/plans.api')>();
+  return {
+    ...actual,
+    createPlansApi: () => ({
+      ...actual.createPlansApi(),
+      list: () =>
+        Promise.resolve({ items: [], total: 0, page: 1, pageSize: 20 }),
+    }),
+  };
+});
 const unexpectedRequests: string[] = [];
 beforeEach(() => {
   unexpectedRequests.length = 0;

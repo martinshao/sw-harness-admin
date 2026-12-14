@@ -1,6 +1,7 @@
 import { Descriptions, Drawer, Spin } from 'antd';
 import { ErrorState } from '@/shared/components/ErrorState';
 import { StatusTag } from '@/shared/components/StatusTag';
+import { CopyEmailButton } from './CopyEmailButton';
 import { useCustomerQuery } from '../hooks/use-customers';
 export function CustomerDetailDrawer({
   id,
@@ -40,7 +41,16 @@ export function CustomerDetailDrawer({
                 label: '联系人',
                 children: customer.contactName,
               },
-              { key: 'email', label: '邮箱', children: customer.email },
+              {
+                key: 'email',
+                label: '邮箱',
+                children: (
+                  <>
+                    {customer.email}
+                    <CopyEmailButton email={customer.email} />
+                  </>
+                ),
+              },
               { key: 'phone', label: '电话', children: customer.phone || '—' },
               {
                 key: 'remark',

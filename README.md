@@ -4,9 +4,15 @@
 
 ## 当前状态
 
-Phase 2 API基础设施已落地：正式OpenAPI3.1、生成类型与预编译校验器、统一Client、MSW CRUD与状态机、内存/LocalStorage、Query协作和契约门禁。Phase 3 客户页面已接入列表、搜索、筛选、排序、分页、增改详情、启停与删除；套餐仍为占位。
+Phase 2 API基础设施已落地：正式OpenAPI3.1、生成类型与预编译校验器、统一Client、MSW CRUD与状态机、内存/LocalStorage、Query协作和契约门禁。Phase 3 客户页面已接入列表、搜索、筛选、排序、分页、增改详情、启停与删除；套餐 P0 页面已接入列表、筛选/分页URL、增改详情、权益、精确金额、发布/归档及删除。
 
-当前任务与真实结果见 [SPEC-001 台账](specs/SPEC-001-customers/tasks.md)、[验证报告](specs/SPEC-001-customers/verification.md)。Phase 2 历史证据保留在所属 Spec。Phase1历史外部验收继续保留，不将本地配置当作远程CI或双Runtime验证。
+当前任务与真实结果见 [SPEC-000B 台账](specs/SPEC-000B-crud-patterns/tasks.md)、[验证报告](specs/SPEC-000B-crud-patterns/verification.md)。Phase 2 历史证据保留在所属 Spec。Phase1历史外部验收继续保留，不将本地配置当作远程CI或双Runtime验证。
+
+## Phase 4 优先与最小交付
+
+[本轮任务](specs/SPEC-000B-crud-patterns/tasks.md) · [验证](specs/SPEC-000B-crud-patterns/verification.md) · [交付地图](docs/delivery/phase-4-8-scope.md) · [15分钟演示](docs/delivery/interview-demo.md)。
+
+公共组件目录/四类CRUD模式、四项新Skill（合计7项）、动态Skill/任务状态门禁已落地；套餐是第二复用点；客户详情增加复制邮箱。pnpm test:evals执行隔离分页缺陷演练，并纳入verify。本文不宣称远程CI、fresh clone、Claude Runtime、人工验收或Release已通过。
 
 ## 启动
 

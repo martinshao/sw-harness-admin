@@ -1,12 +1,11 @@
-# SPEC-001 Handoff
+# SPEC-000B Handoff
 
-- Objective：按用户授权落地 Phase 3 客户管理，不扩展套餐/订阅/API 协议。
-- Git Reference：aed99d7 / main，当前工作区含本轮未提交变更；恢复先核对实际 git status，不直接相信本文件。
-- Implementation：Customer Feature 页面/表单/详情/查询、Query Hooks、纯规则与 URL；六个 Shared 候选；测试与工程文档。不改生成 DTO、Mock、依赖版本或门禁。
-- Decisions：[计划](../../specs/SPEC-001-customers/plan.md)、[组件约束](../../docs/components/customer-patterns.md)。编辑草稿不随后台错误卸载；写入与刷新失败分开；不确定写入先核实；取消迟到详情请求。
-- Verification：[实际报告](../../specs/SPEC-001-customers/verification.md) 与 [独立审查](../../specs/SPEC-001-customers/review.md)。最终 pnpm verify:all 退出 0（31 应用、107 契约、10 守卫、13 Chromium）；后续新变更仍须重新验证。
-- Remaining：人工验收、远程 CI、真实 Claude Code 执行、获授权后的提交/阶段 Tag；Phase 1/2 原外部阻塞继续保留。本地 Codex 不是双 Runtime 证据。
-- Risks：Vite 主包大于 500kB 提示保留；公共候选未跨第二业务模块验证，日期筛选/导出/邮箱搜索/订阅规则延期。
-- Next：先检查 [台账](../../specs/SPEC-001-customers/tasks.md) 和实际环境，完成剩余验收；Phase 4 根据 [复盘](../../specs/SPEC-001-customers/retrospective.md) 提取真实模式，不生成未经验证的通用 CRUD DSL。
-
-- Failed Checks：本轮中间失败及修复见验证报告；最终无剩余本地失败，独立复审全部关闭。远程 CI、人工签收、Claude Code 执行和阶段基线仍缺外部证据。
+- Objective：按用户授权重点Phase4，Phase5—8最小落地；保留上轮未提交Codex指南。
+- Git Reference：输入b3da378 / main；本轮当前未提交。恢复必须先核查git status/实际文件，不依赖历史“通过”。
+- Scope：组件目录/4模式/四新Skill、Shared改进与行为测试、Plans P0与第二复用、copy邮箱、动态Skill/任务状态门禁、工作流、隔离Eval、交付演示/文档。没有改HTTP、Mock、生成API/锁文件，没有新增依赖。
+- Verification：最终pnpm verify:all退出0，58应用/107契约/10守卫/18浏览器；额外读取Eval JSON确认passed、当前模块SHA256、实际0/1/0，并确认浏览器专属.last-run passed。最后文档回填后执行format/harness/guardrail增量检查；见 [主报告](../../specs/SPEC-000B-crud-patterns/verification.md)。
+- Review：独立新上下文Codex准备dry-run与另一次只读Review已记录；审查意见补证完成，无剩余本地阻碍。不冒充Claude或两个Runtime。
+- Failures：基线fixture输入不全、Select标签、测试cache gc/异步通知、Python缺PyYAML、Eval指纹未写入Lint错误与浏览器清理Eval产物，均如实在报告分类。Python辅助校验器未成功，项目yaml/同步/引用/负例验证通过；未靠弱化检查过关。
+- Artifacts：test-results/harness-evals持久化报告与日志；Playwright只清理test-results/playwright；默认Mock与固定Seed。执行pnpm verify:all可重现；不要同目录并发写入。
+- Remaining：人工签收、真实Claude/远程CI、获授权候选提交、fresh clone、阶段Tag/部署；订阅/导出/删除政策和严格实验延期。20 IN_REVIEW/2 BLOCKED具体以主tasks为准，旧阶段不改报DONE。
+- Next：先核查未提交工作与环境；若获授权提交，再在干净目录和远程对同commit验收，不重写已落地功能。参见 [交付地图](../../docs/delivery/phase-4-8-scope.md) 和 [复盘](../../specs/SPEC-000B-crud-patterns/retrospective.md)。

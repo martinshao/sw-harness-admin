@@ -25,3 +25,7 @@
 - DataTable/SearchForm 当前为薄候选，先从真实第二调用点确定 API，而非提前添加列配置 DSL。
 - 如提取 create-crud-feature Skill，应记录草稿保护、取消迟到详情、写/刷新失败分离、Query Client 隔离、URL 规范化和错误焦点回归。
 - 组件测试关闭动画以稳定验证状态，浏览器仍使用真实动画并验证聚焦和可见性。
+
+## Phase4后继入口
+
+当前维护接口和成熟度查 [组件目录](catalog.md) 与 [CRUD模式](../patterns/crud-feature.md)。本文件保留Phase3来源；已新增四项共享Skill及套餐第二调用，不再把后继能力当未落地假设。

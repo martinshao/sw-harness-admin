@@ -25,14 +25,15 @@
     "harness:sync": "node harness/scripts/sync-skills.mjs",
     "harness:check": "node harness/scripts/harness-check.mjs",
     "test:guardrails": "node --test harness/scripts/tests/*.test.mjs",
-    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm architecture:check && pnpm test && pnpm test:guardrails && pnpm contract:check && pnpm build && pnpm harness:check",
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm architecture:check && pnpm test && pnpm test:guardrails && pnpm contract:check && pnpm test:evals && pnpm build && pnpm harness:check",
     "verify:all": "pnpm verify && pnpm test:e2e",
     "contract:lint": "redocly lint contracts/openapi.yaml",
     "api:generate": "node harness/scripts/api-artifacts.mjs",
     "api:check": "node harness/scripts/api-artifacts.mjs --check",
     "test:api-types": "node harness/scripts/check-api-types.mjs",
     "test:contract": "vitest run --config vitest.contract.config.ts",
-    "contract:check": "pnpm contract:lint && pnpm api:check && pnpm test:api-types && pnpm test:contract"
+    "contract:check": "pnpm contract:lint && pnpm api:check && pnpm test:api-types && pnpm test:contract",
+    "test:evals": "node harness/scripts/run-evals.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "5.108.7",

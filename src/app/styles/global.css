@@ -89,14 +89,14 @@ button:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
-.customers-panel {
+.resource-panel {
   background: white;
   border: 1px solid #dbe1e9;
   border-radius: 8px;
   padding: 24px;
   min-width: 0;
 }
-.customers-toolbar {
+.resource-toolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -104,7 +104,7 @@ button:focus-visible {
   flex-wrap: wrap;
   margin-bottom: 24px;
 }
-.customers-toolbar h2.ant-typography {
+.resource-toolbar h2.ant-typography {
   font-size: 20px;
   margin: 0 0 6px;
 }
@@ -128,21 +128,21 @@ button:focus-visible {
 .search-field .ant-select {
   width: 100%;
 }
-.customer-name.ant-btn {
+.resource-name.ant-btn {
   padding: 0;
   height: auto;
   text-align: left;
   white-space: normal;
   font-weight: 500;
 }
-.customers-panel > .ant-alert {
+.resource-panel > .ant-alert {
   margin-bottom: 16px;
 }
 .ant-drawer-body {
   overflow-wrap: anywhere;
 }
 @media (max-width: 767px) {
-  .customers-panel {
+  .resource-panel {
     padding: 16px;
   }
   .search-form {

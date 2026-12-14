@@ -72,11 +72,19 @@ export function checkHarness(root) {
         errors.push(`HC-003/006: broken link ${file} -> ${target}`);
     }
   }
-  for (const name of [
+  const requiredSkills = [
     'prepare-task',
     'verify-delivery',
     'design-api-contract',
-  ]) {
+    'create-crud-feature',
+    'create-spec',
+    'write-tests',
+    'review-code',
+  ];
+  const discoveredSkills = filesUnder(path.join(root, 'harness/skills'))
+    .filter((file) => file.endsWith('/SKILL.md'))
+    .map((file) => file.split('/')[0]);
+  for (const name of new Set([...requiredSkills, ...discoveredSkills])) {
     const file = `harness/skills/${name}/SKILL.md`,
       body = read(file);
     try {
@@ -91,6 +99,43 @@ export function checkHarness(root) {
         throw new Error('invalid name/description');
     } catch {
       errors.push(`HC-004: invalid frontmatter ${file}`);
+    }
+  }
+  const allowedStates = new Set([
+    'BACKLOG',
+    'READY',
+    'IN_PROGRESS',
+    'VERIFYING',
+    'IN_REVIEW',
+    'DONE',
+    'BLOCKED',
+  ]);
+  for (const relative of filesUnder(path.join(root, 'specs')).filter((file) =>
+    file.endsWith('/tasks.md'),
+  )) {
+    let statusColumn = -1;
+    for (const line of read(`specs/${relative}`).split('\n')) {
+      if (!line.trim().startsWith('|')) {
+        statusColumn = -1;
+        continue;
+      }
+      const cells = line
+        .split('|')
+        .slice(1, -1)
+        .map((cell) => cell.trim());
+      const header = cells.findIndex(
+        (cell) => cell === '状态' || cell.toLowerCase() === 'status',
+      );
+      if (header >= 0) {
+        statusColumn = header;
+        continue;
+      }
+      if (statusColumn < 0 || cells.every((cell) => /^:?-+:?$/.test(cell)))
+        continue;
+      if (!allowedStates.has(cells[statusColumn]))
+        errors.push(
+          `HC-008: invalid task status specs/${relative}: ${cells[statusColumn]}`,
+        );
     }
   }
   errors.push(...compareSkills(root));

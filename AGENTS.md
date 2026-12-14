@@ -2,7 +2,7 @@
 
 ## 项目与阶段
 
-React / TypeScript / Vite 单应用后台；当前执行 SPEC-001 客户管理，复用 SPEC-000A API基础设施；套餐页面仍占位。客户 CRUD 按本轮授权落地，不扩展套餐、订阅或新 HTTP 协议。Phase 0 为设计来源，运行状态以实际证据为准。
+React / TypeScript / Vite 单应用后台；当前执行 SPEC-000B Phase4重点与后续最小落地；Customers/Plans复用 SPEC-000A API基础设施。已授权套餐P0和客户详情复制邮箱；订阅、导出、删除政策变更及新HTTP协议不在本轮。Phase 0 为设计来源，运行状态以实际证据为准。
 
 ## 上下文发现
 
@@ -43,6 +43,10 @@ TanStack Query 拥有服务端状态，URL 管理已提交筛选与分页，表�
 ## 交接
 
 结束未完工作前更新所属 Spec 的任务台账、verification 与 [handoff](harness/state/handoff.md)。记录当前 Git 基线、修改范围、命令和结果、已知失败及下一步。新 Agent 先核查工作区与环境，不只相信历史“通过”。同一工作目录一次只由一个 Agent 修改。
+
+## 模式与Skills
+
+CRUD优先查 [模式](docs/patterns/crud-feature.md) 与 [组件目录](docs/components/catalog.md)。已落地 create-crud-feature、create-spec、write-tests、review-code；源均在harness/skills，适配目录仅同步。不把独立Codex验证当Claude/双Runtime证据。
 
 ## API Engineering
 

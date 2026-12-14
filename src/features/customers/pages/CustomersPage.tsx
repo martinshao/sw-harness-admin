@@ -8,11 +8,11 @@ import {
   Modal,
   Space,
   Spin,
-  Typography,
   type TableProps,
 } from 'antd';
 import type { Customer, CustomerQuery } from '@/shared/api/types';
 import { ApiError } from '@/shared/api/api-error';
+import { PageHeader } from '@/shared/components/PageHeader';
 import { DataTable } from '@/shared/components/DataTable';
 import { StatusTag } from '@/shared/components/StatusTag';
 import { ConfirmDialog } from '@/shared/components/ConfirmDialog';
@@ -159,7 +159,7 @@ export function CustomersPage() {
       render: (_value: unknown, customer) => (
         <Button
           type="link"
-          className="customer-name"
+          className="resource-name"
           onClick={() => {
             rememberFocus();
             setDetailId(customer.id);
@@ -246,35 +246,33 @@ export function CustomersPage() {
     },
   ];
   return (
-    <section aria-label="客户管理内容" className="customers-panel">
-      <div className="customers-toolbar">
-        <div>
-          <Typography.Title level={2}>客户档案</Typography.Title>
-          <Typography.Text type="secondary">
-            维护客户资料，查看与管理合作状态
-          </Typography.Text>
-        </div>
-        <Space wrap>
-          <Button
-            loading={list.isFetching}
-            onClick={() => {
-              setRefreshFailed(false);
-              void list.refetch();
-            }}
-          >
-            刷新列表
-          </Button>
-          <Button
-            type="primary"
-            onClick={() => {
-              rememberFocus();
-              setEditor({ kind: 'create' });
-            }}
-          >
-            新增客户
-          </Button>
-        </Space>
-      </div>
+    <section aria-label="客户管理内容" className="resource-panel">
+      <PageHeader
+        title="客户档案"
+        description="维护客户资料，查看与管理合作状态"
+        actions={
+          <Space wrap>
+            <Button
+              loading={list.isFetching}
+              onClick={() => {
+                setRefreshFailed(false);
+                void list.refetch();
+              }}
+            >
+              刷新列表
+            </Button>
+            <Button
+              type="primary"
+              onClick={() => {
+                rememberFocus();
+                setEditor({ kind: 'create' });
+              }}
+            >
+              新增客户
+            </Button>
+          </Space>
+        }
+      />
       <CustomerSearchForm
         key={`${query.keyword}/${query.status ?? ''}`}
         query={query}
@@ -296,19 +294,20 @@ export function CustomersPage() {
           title="写入已成功，但列表刷新失败。请刷新列表，不要重复提交。"
         />
       )}
-      {list.isError && (
-        <ErrorState
-          message="客户列表加载失败，已有数据可能不是最新"
-          onRetry={() => {
-            void list.refetch();
-          }}
-        />
-      )}
       <DataTable<Customer>
         rowKey="id"
         columns={columns}
         dataSource={list.data?.items ?? []}
-        loading={list.isFetching}
+        loading={list.isPending}
+        refreshing={list.isFetching && !list.isPending}
+        {...(list.isError
+          ? {
+              errorMessage: '客户列表加载失败，已有数据可能不是最新',
+              onRetry: () => {
+                void list.refetch();
+              },
+            }
+          : {})}
         locale={{
           emptyText: list.isPending ? (
             '正在加载客户…'

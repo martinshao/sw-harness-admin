@@ -16,3 +16,5 @@
 命令：pnpm verify 为标准检查；pnpm verify:all 含 Chromium E2E。检查不应隐式修复文件。失败不弱化规范，按 [反馈模板](../improvements/template.md) 记录必要改进。
 
 任务状态：BACKLOG → READY → IN_PROGRESS → VERIFYING → IN_REVIEW → DONE。验证失败回 IN_PROGRESS；确有外部阻塞标 BLOCKED，恢复后重新验证。DONE 需要验收和证据；active-task 只索引，不复制任务清单。
+
+CRUD任务按 [模式](../../docs/patterns/crud-feature.md) 和 [组件目录](../../docs/components/catalog.md) 发现复用；缺陷/重构/发布分别用 [Bug Fix](bug-fix.md)、[Refactor](refactor.md)、[Release](release.md)。新模块可使用create-crud-feature，规格、测试、审查按需使用对应共享Skill。

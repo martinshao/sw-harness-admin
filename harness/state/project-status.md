@@ -1,11 +1,7 @@
 # Project Status
 
-当前：Phase 3 / SPEC-001 客户管理，本地实现与最终 verify:all 通过，人工验收未签收。状态唯一来源 [任务](../../specs/SPEC-001-customers/tasks.md)，证据见 [验证](../../specs/SPEC-001-customers/verification.md)。
+当前执行用户授权的 Phase4重点与Phase5—8最小落地，唯一台账 [SPEC-000B](../../specs/SPEC-000B-crud-patterns/tasks.md)。本地实现和最终verify:all通过，人工验收未签收；摘要20 IN_REVIEW/2 BLOCKED，详细状态仅查tasks。
 
-客户 CUS-001—009、已有创建时间排序和公共组件候选已落地；套餐仍占位。Phase 4 输入见 [复盘](../../specs/SPEC-001-customers/retrospective.md)。不提前宣称第二模块复用、日期范围筛选或订阅关联规则。
+本地证据：58应用、107契约、10守卫、18Chromium，另有真实模块副本0→1→0 Eval且报告留存/源码SHA256校验通过。四项新Skill（合计7）、组件/模式知识、独立Codex发现与Review、Plans P0、复制邮箱、质量与交付文档均已落地。
 
-历史 Phase 2 本地结果：26 DONE、1 IN_REVIEW、2 BLOCKED，证据保留在 [API 验证](../../specs/SPEC-000A-api-foundation/verification.md)。Phase 1、2 的远程 CI、双 Runtime 与阶段基线缺口不被本轮覆盖。
-
-运行环境 Node24.15.0 / pnpm11.5.2。本轮为 Codex 实施及独立 Codex 只读审查；未发现 Claude CLI，不伪造 Claude Code 运行记录。不自动提交、推送或创建阶段 Tag。
-
-本轮最终证据：31 应用、107 契约、10 守卫、13 Chromium，完整命令退出 0；尚无远程 CI 与人工签收证据。
+远程CI、ClaudeCode、新候选commit/fresh clone、人工验收、Tag/部署未执行；历史Phase1/2/3外部缺口保留。订阅/导出/删除政策/P1价格排序/严格效率对照延期，不能把最小交付称为完整Phase4—8退出。

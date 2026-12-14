@@ -4,6 +4,10 @@
 
 ### Added
 
+- Phase4重点：组件目录、CRUD/Query/表单/测试模式、四项新Skill（合计7项）、真实独立Codex发现与Review；候选组件行为测试与PageHeader。
+- 后续最小化：Plans P0与公共组件第二调用；动态Skill/任务状态检查和工作流；客户详情复制邮箱；隔离分页Evaluation与交付/演示材料。
+- 新增test:evals并纳入verify，真实模块副本注入/恢复，不修改交付源码。
+
 - Phase 3：客户 P0 CRUD、详情、启停、URL 查询/分页/排序、失败与重复提交保护；六个公共候选组件及本地验收证据，详见 [SPEC-001](specs/SPEC-001-customers/verification.md)。
 
 - Phase2：13个OpenAPI操作、生成类型/预编译验证器、openapi-fetch Client、ApiError、MSW服务/仓储/持久化与Query协作。
@@ -20,4 +24,4 @@
 ### 尚未实施
 
 - 远程 CI、分支保护及真实双 Agent Smoke / Handoff 尚待验证。
-- 套餐 CRUD、真实后端和双Runtime/远程验收仍待后续任务；客户 UI 与 API/Mock 本地实现已落地。
+- 真实后端、订阅/导出/新删除政策、严格实验、双Runtime/远程/fresh clone及人工发布验收仍未完成；两模块本地结果以SPEC-000B为准。

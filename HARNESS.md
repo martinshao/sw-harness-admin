@@ -2,7 +2,9 @@
 
 ## 使用入口
 
-[AGENTS.md](AGENTS.md) 为共享规则源；Claude Code 通过 [CLAUDE.md](CLAUDE.md) 的原生导入加载。按 [知识路由](docs/index.md) 读取任务上下文，执行 [开发工作流](harness/workflows/development.md)。当前状态见 [SPEC-000](specs/SPEC-000-project-foundation/tasks.md)。
+面向日常操作的 [Codex 开发实战指南](docs/engineering/codex-development-guide.md) 提供新模块需求模板、执行流程、产物和质量验收步骤。
+
+[AGENTS.md](AGENTS.md) 为共享规则源；Claude Code 通过 [CLAUDE.md](CLAUDE.md) 的原生导入加载。按 [知识路由](docs/index.md) 读取任务上下文，执行 [开发工作流](harness/workflows/development.md)。当前状态见 [SPEC-000B](specs/SPEC-000B-crud-patterns/tasks.md)。
 
 ## 工程控制接口
 
@@ -35,3 +37,11 @@
 contract:check已纳入pnpm verify，执行OpenAPI lint、生成漂移/示例、API编译正反例与契约测试；生产Worker资源与生成校验器分别来自已锁定MSW与OpenAPI，不手改。生成JS和Worker不参与人工源码Lint/格式化，其完整性由对应生成和API门禁管理，不降低普通源码规范。
 
 三项Skill与references/assets一同同步到两个适配目录，HC检查新增API规范、契约、生成类型及工作流。CI沿用统一verify命令，不重复执行第二套API套件。实际阶段证据见 [SPEC-000A](specs/SPEC-000A-api-foundation/verification.md)，独立审查见 [Phase2 Review](harness/evals/phase-2-review.md)。
+
+## Phase 4 共享能力与最小后续
+
+[组件目录](docs/components/catalog.md)、[CRUD](docs/patterns/crud-feature.md)、[Query](docs/patterns/query-and-mutation.md)、[表单错误](docs/patterns/form-errors.md)、[测试](docs/patterns/testing-crud.md)。共享Skill现为7项：原3项加create-crud-feature/create-spec/write-tests/review-code；修改源、格式化、sync、check，不手改适配器。
+
+harness:check校验必需7项及所有新增Skill frontmatter，并校验Spec任务表的合法状态；原HC基础策略不冒充秘密扫描。pnpm test:evals在隔离源码副本展示分页故障0→1→0，已包含于verify；原始产物在test-results，不注入交付源码，不声称完整浏览器故障或效率提升。
+
+[新上下文Codex发现实测](harness/evals/phase-4-discovery.md)、[最小Evaluation](harness/evals/phase-7-minimal.md)、[交付地图](docs/delivery/phase-4-8-scope.md)。第二Runtime、候选提交fresh clone、远程CI与人工签收仍需外部证据。

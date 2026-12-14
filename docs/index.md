@@ -1,8 +1,22 @@
 # 项目知识索引
 
-## 当前执行：Phase 3
+## 开发操作指南
 
-[客户任务](../specs/SPEC-001-customers/tasks.md) · [计划](../specs/SPEC-001-customers/plan.md) · [验收](../specs/SPEC-001-customers/acceptance.md) · [验证](../specs/SPEC-001-customers/verification.md) · [组件候选](components/customer-patterns.md)。客户 CRUD 为本轮授权范围，套餐仍占位，API/Mock 底座不扩展。
+[Codex 开发实战指南](engineering/codex-development-guide.md)：新模块输入、逐步操作、命令与产物、质量门禁、人工验收及跨会话交接。
+
+## Phase 4 工程能力入口
+
+[CRUD模式](patterns/crud-feature.md) · [组件目录](components/catalog.md) · [表格](components/data-table.md) · [表单](components/form-modal.md) · [搜索](components/search-form.md) · [缓存](patterns/query-and-mutation.md) · [错误](patterns/form-errors.md) · [测试](patterns/testing-crud.md)。
+
+[本轮任务](../specs/SPEC-000B-crud-patterns/tasks.md) · [计划](../specs/SPEC-000B-crud-patterns/plan.md) · [验收](../specs/SPEC-000B-crud-patterns/acceptance.md)。重点 Phase4，后续按最小范围；历史外部验收保留。
+
+## Phase 3 已有输入
+
+[客户任务](../specs/SPEC-001-customers/tasks.md) · [计划](../specs/SPEC-001-customers/plan.md) · [验收](../specs/SPEC-001-customers/acceptance.md) · [验证](../specs/SPEC-001-customers/verification.md) · [组件候选](components/customer-patterns.md)。客户和套餐P0为当前本地实现；API/Mock底座不扩展，实际结果见SPEC-000B。
+
+## 最小交付入口
+
+[Phase4—8实际范围](delivery/phase-4-8-scope.md) · [演示](delivery/interview-demo.md) · [Codex发现实测](../harness/evals/phase-4-discovery.md) · [隔离Evaluation](../harness/evals/phase-7-minimal.md)。
 
 ## 已有工程基线
 

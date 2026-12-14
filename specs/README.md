@@ -1,6 +1,6 @@
 # Feature Specifications
 
-基础工程先执行 [SPEC-000](SPEC-000-project-foundation/spec.md)，状态见 [工程任务台账](SPEC-000-project-foundation/tasks.md)。DEL-009 保留为业务设计入口；Phase 3 客户 CRUD 已落地，当前以 [SPEC-001 台账](SPEC-001-customers/tasks.md) 与 [验证](SPEC-001-customers/verification.md) 为准，套餐仍占位。
+基础工程先执行 [SPEC-000](SPEC-000-project-foundation/spec.md)，状态见 [工程任务台账](SPEC-000-project-foundation/tasks.md)。DEL-009 保留为业务设计入口；Phase 3 客户 CRUD 已落地，当前以 [SPEC-001 台账](SPEC-001-customers/tasks.md) 与 [验证](SPEC-001-customers/verification.md) 为准，套餐P0已在本轮落地，证据见SPEC-000B。
 
 > 交付物：DEL-009 · 基线：P0-DESIGN-001 / v0.1 · 整理日期：2026-12-11
 > 状态：正式设计资产已落盘，待人工评审；未实现、未进行运行验证。负责人：待指定。
@@ -33,3 +33,7 @@ AC-COM-001/002 通过组件结构审查和双模块集成测试证明实际复�
 原有 AC-CUS-001—006、AC-PLN-001—006 保留；新增编号及操作细节属于本轮整理补充。字段范围以 [PRD](../docs/product/prd.md) 为准；BR 以 [Domain Design](../docs/domain/domain-design.md) 为准；API 路径与错误见 [API & Mock Design](../docs/architecture/api-mock-design.md)。
 
 当前API基础设施见 [SPEC-000A](SPEC-000A-api-foundation/spec.md)，不占用业务SPEC-001/002/003编号。
+
+## 本轮基础设施与最小增量
+
+[Phase4主规格](SPEC-000B-crud-patterns/spec.md) · [质量增量](SPEC-000C-quality-harness/spec.md) · [交付](SPEC-000D-final-delivery/spec.md) · [复制邮箱](SPEC-007-customer-contact-copy/spec.md)。本轮唯一任务台账在SPEC-000B，关联规格仅链接，不双写状态。
