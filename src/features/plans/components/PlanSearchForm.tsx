@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Button, Input, Select } from 'antd';
 import type { PlanQuery } from '@/shared/api/types';
+import { Icon } from '@/shared/components/Icon';
 import { SearchForm } from '@/shared/components/SearchForm';
 export function PlanSearchForm({
   query,
@@ -68,10 +69,11 @@ export function PlanSearchForm({
           ]}
         />
       </label>
-      <Button type="primary" htmlType="submit">
+      <Button type="primary" htmlType="submit" icon={<Icon name="search" />}>
         查询
       </Button>
       <Button
+        icon={<Icon name="refresh" />}
         onClick={() => {
           setKeyword('');
           setStatus(undefined);

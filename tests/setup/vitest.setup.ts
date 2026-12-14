@@ -9,7 +9,15 @@ afterEach(() => {
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: vi.fn().mockImplementation((query: string) => ({
-    matches: false,
+    matches: (() => {
+      const min = /min-width:\s*(\d+)px/.exec(query)?.[1];
+      const max = /max-width:\s*(\d+)px/.exec(query)?.[1];
+      return (
+        Boolean(min || max) &&
+        (!min || window.innerWidth >= Number(min)) &&
+        (!max || window.innerWidth <= Number(max))
+      );
+    })(),
     media: query,
     onchange: null,
     addListener: vi.fn(),

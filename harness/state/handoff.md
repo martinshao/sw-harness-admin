@@ -1,11 +1,12 @@
-# SPEC-000B Handoff
+# SPEC-008 Handoff
 
-- Objective：按用户授权重点Phase4，Phase5—8最小落地；保留上轮未提交Codex指南。
-- Git Reference：输入b3da378 / main；本轮当前未提交。恢复必须先核查git status/实际文件，不依赖历史“通过”。
-- Scope：组件目录/4模式/四新Skill、Shared改进与行为测试、Plans P0与第二复用、copy邮箱、动态Skill/任务状态门禁、工作流、隔离Eval、交付演示/文档。没有改HTTP、Mock、生成API/锁文件，没有新增依赖。
-- Verification：最终pnpm verify:all退出0，58应用/107契约/10守卫/18浏览器；额外读取Eval JSON确认passed、当前模块SHA256、实际0/1/0，并确认浏览器专属.last-run passed。最后文档回填后执行format/harness/guardrail增量检查；见 [主报告](../../specs/SPEC-000B-crud-patterns/verification.md)。
-- Review：独立新上下文Codex准备dry-run与另一次只读Review已记录；审查意见补证完成，无剩余本地阻碍。不冒充Claude或两个Runtime。
-- Failures：基线fixture输入不全、Select标签、测试cache gc/异步通知、Python缺PyYAML、Eval指纹未写入Lint错误与浏览器清理Eval产物，均如实在报告分类。Python辅助校验器未成功，项目yaml/同步/引用/负例验证通过；未靠弱化检查过关。
-- Artifacts：test-results/harness-evals持久化报告与日志；Playwright只清理test-results/playwright；默认Mock与固定Seed。执行pnpm verify:all可重现；不要同目录并发写入。
-- Remaining：人工签收、真实Claude/远程CI、获授权候选提交、fresh clone、阶段Tag/部署；订阅/导出/删除政策和严格实验延期。20 IN_REVIEW/2 BLOCKED具体以主tasks为准，旧阶段不改报DONE。
-- Next：先核查未提交工作与环境；若获授权提交，再在干净目录和远程对同commit验收，不重写已落地功能。参见 [交付地图](../../docs/delivery/phase-4-8-scope.md) 和 [复盘](../../specs/SPEC-000B-crud-patterns/retrospective.md)。
+- Objective：按用户上传浅色后台参考图优化双模块视觉和交互，业务/契约不变。
+- Git：输入45f2ef6 / main，开工干净；当前本轮未提交。恢复先核查真实git status/文件。
+- Changed：App布局/主题/CSS；共享Icon、SearchForm/Table/PageHeader展示；双模块查询/标题/密度/行号组合；对应E2E与matchMedia测试环境；规格/组件知识。没有改API、Mock、DTO、依赖/锁文件或门禁。
+- Decisions：仅真实两页导航，不造假导入导出/账号/设置；移动Drawer替代内部零宽触发器；DOM顺序与视觉/键盘一致；筛选折叠保留草稿，密度/最近查询是局部UI状态。
+- Verification：最终pnpm verify:all退出0：59应用/107契约/10守卫/20Chromium，原Eval0→1→0。最后文档变更另做格式/Harness/守卫/差异检查；详见 [报告](../../specs/SPEC-008-admin-ui-refresh/verification.md)。
+- Review：主Agent自审与截图复核；非独立Agent审查，未冒充人工签收。
+- Failures：密度内部class与双导航模糊名称定位，均以行为断言/精确名称修正；跨断点抽屉开关自审修复并回归。最终无本地失败。
+- Artifacts：test-results/ui-customers-desktop.png、ui-plans-desktop.png、ui-plans-mobile.png、ui-plans-tablet.png；浏览器报告在playwright-report和test-results/playwright，Eval目录不变。
+- Status：唯一 [台账](../../specs/SPEC-008-admin-ui-refresh/tasks.md) 5 IN_REVIEW；待用户视觉反馈。旧阶段外部缺口不关闭，无提交/推送/部署。
+- Next：根据实际视觉反馈调整；若有新改动跑对应回归，未经明确授权不扩展接口/权限或执行外部发布。

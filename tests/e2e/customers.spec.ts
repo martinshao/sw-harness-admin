@@ -201,9 +201,12 @@ test('P3-AC-012 and AC-COM-010: slow save submits once and restores trigger focu
   expect(writes).toBe(1);
   await expect(trigger).toBeFocused();
   await page.setViewportSize({ width: 375, height: 812 });
-  await expect(page.locator('.sidebar')).toHaveCSS('width', '0px');
+  await expect(page.locator('.sidebar')).toBeHidden();
+  await expect(
+    page.getByRole('button', { name: '打开导航菜单', exact: true }),
+  ).toBeVisible();
   const toggle = await page
-    .locator('.ant-layout-sider-zero-width-trigger')
+    .getByRole('button', { name: '打开导航菜单', exact: true })
     .boundingBox();
   const heading = await page
     .getByRole('heading', { name: '客户管理', level: 1 })

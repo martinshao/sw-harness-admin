@@ -9,7 +9,7 @@ test('P1-T06/T08: Chromium navigation, refresh and 404 recovery', async ({
   await expect(
     page.getByRole('heading', { name: '客户管理', level: 1 }),
   ).toBeVisible();
-  await page.getByRole('link', { name: '套餐管理' }).click();
+  await page.getByRole('link', { name: '套餐管理', exact: true }).click();
   await page.reload();
   await expect(
     page.getByRole('heading', { name: '套餐管理', level: 1 }),

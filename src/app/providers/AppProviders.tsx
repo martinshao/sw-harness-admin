@@ -25,8 +25,15 @@ export function AppProviders({
         button={{ autoInsertSpace: false }}
         theme={{
           token: {
-            colorPrimary: '#2458a6',
+            colorPrimary: '#0969da',
             borderRadius: 6,
+            colorBgLayout: '#f4f6f9',
+            colorBorder: '#dfe5ec',
+            colorBorderSecondary: '#edf0f4',
+            colorText: '#202632',
+            colorTextSecondary: '#647083',
+            fontSize: 14,
+            controlHeight: 32,
             fontFamily:
               '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif',
           },

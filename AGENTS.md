@@ -2,7 +2,7 @@
 
 ## 项目与阶段
 
-React / TypeScript / Vite 单应用后台；当前执行 SPEC-000B Phase4重点与后续最小落地；Customers/Plans复用 SPEC-000A API基础设施。已授权套餐P0和客户详情复制邮箱；订阅、导出、删除政策变更及新HTTP协议不在本轮。Phase 0 为设计来源，运行状态以实际证据为准。
+React / TypeScript / Vite 单应用后台；当前执行 SPEC-008 参考图驱动的后台视觉与交互优化。Customers/Plans已复用SPEC-000A API底座；本轮仅界面、导航及局部展示交互，不扩展订阅、导出、删除政策或HTTP协议。Phase 0为设计来源，实际状态以证据为准。
 
 ## 上下文发现
 

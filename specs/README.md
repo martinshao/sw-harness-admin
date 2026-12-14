@@ -37,3 +37,5 @@ AC-COM-001/002 通过组件结构审查和双模块集成测试证明实际复�
 ## 本轮基础设施与最小增量
 
 [Phase4主规格](SPEC-000B-crud-patterns/spec.md) · [质量增量](SPEC-000C-quality-harness/spec.md) · [交付](SPEC-000D-final-delivery/spec.md) · [复制邮箱](SPEC-007-customer-contact-copy/spec.md)。本轮唯一任务台账在SPEC-000B，关联规格仅链接，不双写状态。
+
+- [SPEC-008：后台视觉与交互优化](SPEC-008-admin-ui-refresh/spec.md) · [任务](SPEC-008-admin-ui-refresh/tasks.md) · [验证](SPEC-008-admin-ui-refresh/verification.md)。仅界面/局部交互，不改变业务协议。

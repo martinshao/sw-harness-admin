@@ -12,12 +12,28 @@ export function DataTable<T extends object>({
   ...props
 }: DataTableProps<T>) {
   return (
-    <div aria-busy={Boolean(props.loading) || refreshing}>
+    <div
+      className="data-table"
+      aria-busy={
+        (typeof props.loading === 'object'
+          ? props.loading.spinning !== false
+          : Boolean(props.loading)) || refreshing
+      }
+    >
       {errorMessage && onRetry && (
         <ErrorState message={errorMessage} onRetry={onRetry} />
       )}
-      {refreshing && <p role="status">正在刷新列表，当前内容可能不是最新</p>}
-      <Table<T> size="middle" scroll={{ x: 960 }} {...props} />
+      {refreshing && (
+        <p className="table-refresh-status" role="status">
+          正在刷新列表，当前内容可能不是最新
+        </p>
+      )}
+      <Table<T>
+        bordered
+        size="small"
+        scroll={{ x: 960, y: 'max(220px, calc(100dvh - 450px))' }}
+        {...props}
+      />
     </div>
   );
 }

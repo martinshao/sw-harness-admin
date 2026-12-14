@@ -12,6 +12,7 @@ import {
 } from 'antd';
 import type { Customer, CustomerQuery } from '@/shared/api/types';
 import { ApiError } from '@/shared/api/api-error';
+import { Icon } from '@/shared/components/Icon';
 import { PageHeader } from '@/shared/components/PageHeader';
 import { DataTable } from '@/shared/components/DataTable';
 import { StatusTag } from '@/shared/components/StatusTag';
@@ -39,6 +40,7 @@ type Editor = { kind: 'create' } | { kind: 'edit'; id: string };
 type Action = { kind: 'delete' | 'status'; customer: Customer };
 export function CustomersPage() {
   const { message } = App.useApp();
+  const [comfortable, setComfortable] = useState(false);
   const [params, setParams] = useSearchParams();
   const query = readCustomerQuery(params);
   const canonical = writeCustomerQuery(query).toString();
@@ -152,6 +154,14 @@ export function CustomersPage() {
   };
   const columns: TableProps<Customer>['columns'] = [
     {
+      title: '#',
+      key: 'number',
+      width: 48,
+      align: 'center',
+      render: (_value: unknown, _record, index) =>
+        (query.page - 1) * query.pageSize + index + 1,
+    },
+    {
       title: '企业名称',
       dataIndex: 'name',
       key: 'name',
@@ -169,8 +179,20 @@ export function CustomersPage() {
         </Button>
       ),
     },
-    { title: '联系人', dataIndex: 'contactName', key: 'contact', width: 110 },
-    { title: '邮箱', dataIndex: 'email', key: 'email', width: 230 },
+    {
+      title: '联系人',
+      dataIndex: 'contactName',
+      ellipsis: true,
+      key: 'contact',
+      width: 110,
+    },
+    {
+      title: '邮箱',
+      dataIndex: 'email',
+      ellipsis: true,
+      key: 'email',
+      width: 230,
+    },
     {
       title: '状态',
       key: 'status',
@@ -247,32 +269,6 @@ export function CustomersPage() {
   ];
   return (
     <section aria-label="客户管理内容" className="resource-panel">
-      <PageHeader
-        title="客户档案"
-        description="维护客户资料，查看与管理合作状态"
-        actions={
-          <Space wrap>
-            <Button
-              loading={list.isFetching}
-              onClick={() => {
-                setRefreshFailed(false);
-                void list.refetch();
-              }}
-            >
-              刷新列表
-            </Button>
-            <Button
-              type="primary"
-              onClick={() => {
-                rememberFocus();
-                setEditor({ kind: 'create' });
-              }}
-            >
-              新增客户
-            </Button>
-          </Space>
-        }
-      />
       <CustomerSearchForm
         key={`${query.keyword}/${query.status ?? ''}`}
         query={query}
@@ -287,63 +283,106 @@ export function CustomersPage() {
           });
         }}
       />
-      {refreshFailed && (
-        <Alert
-          role="alert"
-          type="warning"
-          title="写入已成功，但列表刷新失败。请刷新列表，不要重复提交。"
+      <div className="resource-table-card">
+        <PageHeader
+          title="客户列表"
+          description="维护客户资料，查看与管理合作状态"
+          actions={
+            <Space wrap className="resource-actions">
+              <Button
+                type="text"
+                className="density-toggle"
+                aria-label={comfortable ? '切换为紧凑密度' : '切换为舒适密度'}
+                aria-pressed={comfortable}
+                icon={<Icon name="density" />}
+                onClick={() => setComfortable((value) => !value)}
+              >
+                {comfortable ? '舒适' : '紧凑'}
+              </Button>
+              <Button
+                icon={<Icon name="refresh" />}
+                loading={list.isFetching}
+                onClick={() => {
+                  setRefreshFailed(false);
+                  void list.refetch();
+                }}
+              >
+                刷新列表
+              </Button>
+              <Button
+                type="primary"
+                icon={<Icon name="plus" />}
+                onClick={() => {
+                  rememberFocus();
+                  setEditor({ kind: 'create' });
+                }}
+              >
+                新增客户
+              </Button>
+            </Space>
+          }
         />
-      )}
-      <DataTable<Customer>
-        rowKey="id"
-        columns={columns}
-        dataSource={list.data?.items ?? []}
-        loading={list.isPending}
-        refreshing={list.isFetching && !list.isPending}
-        {...(list.isError
-          ? {
-              errorMessage: '客户列表加载失败，已有数据可能不是最新',
-              onRetry: () => {
-                void list.refetch();
-              },
-            }
-          : {})}
-        locale={{
-          emptyText: list.isPending ? (
-            '正在加载客户…'
-          ) : list.isError ? (
-            '暂时无法获取客户'
-          ) : (
-            <Empty
-              description={
-                query.keyword || query.status
-                  ? '没有符合条件的客户，请调整查询条件'
-                  : '暂无客户，点击新增客户开始'
+        {refreshFailed && (
+          <Alert
+            role="alert"
+            type="warning"
+            title="写入已成功，但列表刷新失败。请刷新列表，不要重复提交。"
+          />
+        )}
+        <DataTable<Customer>
+          rowKey="id"
+          size={comfortable ? 'middle' : 'small'}
+          columns={columns}
+          dataSource={list.data?.items ?? []}
+          loading={list.isPending}
+          refreshing={list.isFetching && !list.isPending}
+          {...(list.isError
+            ? {
+                errorMessage: '客户列表加载失败，已有数据可能不是最新',
+                onRetry: () => {
+                  void list.refetch();
+                },
               }
-            />
-          ),
-        }}
-        pagination={{
-          current: query.page,
-          pageSize: query.pageSize,
-          total: list.data?.total ?? 0,
-          showSizeChanger: true,
-          pageSizeOptions: [10, 20, 50, 100],
-          showTotal: (total) => `共 ${total} 位客户`,
-        }}
-        onChange={(pagination, _filters, sorter, extra) => {
-          const sort = Array.isArray(sorter) ? sorter[0] : sorter;
-          changeQuery({
-            ...query,
-            page:
-              extra.action === 'sort' || pagination.pageSize !== query.pageSize
-                ? 1
-                : (pagination.current ?? 1),
-            pageSize: pagination.pageSize ?? 20,
-            sortOrder: sort?.order === 'ascend' ? 'asc' : 'desc',
-          });
-        }}
-      />
+            : {})}
+          locale={{
+            emptyText: list.isPending ? (
+              '正在加载客户…'
+            ) : list.isError ? (
+              '暂时无法获取客户'
+            ) : (
+              <Empty
+                description={
+                  query.keyword || query.status
+                    ? '没有符合条件的客户，请调整查询条件'
+                    : '暂无客户，点击新增客户开始'
+                }
+              />
+            ),
+          }}
+          pagination={{
+            current: query.page,
+            pageSize: query.pageSize,
+            total: list.data?.total ?? 0,
+            showSizeChanger: true,
+            showQuickJumper: true,
+            pageSizeOptions: [10, 20, 50, 100],
+            showTotal: (total) => `共 ${total} 位客户`,
+          }}
+          onChange={(pagination, _filters, sorter, extra) => {
+            const sort = Array.isArray(sorter) ? sorter[0] : sorter;
+            changeQuery({
+              ...query,
+              page:
+                extra.action === 'sort' ||
+                pagination.pageSize !== query.pageSize
+                  ? 1
+                  : (pagination.current ?? 1),
+              pageSize: pagination.pageSize ?? 20,
+              sortOrder: sort?.order === 'ascend' ? 'asc' : 'desc',
+            });
+          }}
+        />
+      </div>
       {editor?.kind === 'create' && (
         <CustomerFormDialog onSave={save} onClose={closeEditor} />
       )}

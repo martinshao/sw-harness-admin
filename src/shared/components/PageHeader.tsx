@@ -11,7 +11,7 @@ export function PageHeader({
 }) {
   return (
     <div className="resource-toolbar">
-      <div>
+      <div className="resource-toolbar-heading">
         <Typography.Title level={2}>{title}</Typography.Title>
         <Typography.Text type="secondary">{description}</Typography.Text>
       </div>

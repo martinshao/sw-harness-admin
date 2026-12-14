@@ -12,6 +12,7 @@ import {
 } from 'antd';
 import type { Plan, PlanQuery } from '@/shared/api/types';
 import { ApiError } from '@/shared/api/api-error';
+import { Icon } from '@/shared/components/Icon';
 import { PageHeader } from '@/shared/components/PageHeader';
 import { DataTable } from '@/shared/components/DataTable';
 import { StatusTag } from '@/shared/components/StatusTag';
@@ -42,6 +43,7 @@ const actionLabels = {
 };
 export function PlansPage() {
   const { message } = App.useApp();
+  const [comfortable, setComfortable] = useState(false);
   const [params, setParams] = useSearchParams();
   const query = readPlanQuery(params),
     canonical = writePlanQuery(query).toString();
@@ -155,6 +157,14 @@ export function PlansPage() {
     setAction({ kind, plan });
   };
   const columns: TableProps<Plan>['columns'] = [
+    {
+      title: '#',
+      key: 'number',
+      width: 48,
+      align: 'center',
+      render: (_value: unknown, _record, index) =>
+        (query.page - 1) * query.pageSize + index + 1,
+    },
     {
       title: '套餐名称',
       dataIndex: 'name',
@@ -276,32 +286,6 @@ export function PlansPage() {
   ];
   return (
     <section aria-label="套餐管理内容" className="resource-panel">
-      <PageHeader
-        title="套餐档案"
-        description="维护定价与权益，管理套餐发布状态"
-        actions={
-          <Space wrap>
-            <Button
-              loading={list.isFetching}
-              onClick={() => {
-                setRefreshFailed(false);
-                void list.refetch();
-              }}
-            >
-              刷新列表
-            </Button>
-            <Button
-              type="primary"
-              onClick={() => {
-                remember();
-                setEditor({ kind: 'create' });
-              }}
-            >
-              新增套餐
-            </Button>
-          </Space>
-        }
-      />
       <PlanSearchForm
         key={`${query.keyword}/${query.status ?? ''}/${query.billingCycle ?? ''}`}
         query={query}
@@ -310,63 +294,106 @@ export function PlansPage() {
           change({ ...next, page: 1, pageSize, sortOrder });
         }}
       />
-      {refreshFailed && (
-        <Alert
-          role="alert"
-          type="warning"
-          title="写入已成功，但列表刷新失败。请刷新列表，不要重复提交。"
+      <div className="resource-table-card">
+        <PageHeader
+          title="套餐列表"
+          description="维护定价与权益，管理套餐发布状态"
+          actions={
+            <Space wrap className="resource-actions">
+              <Button
+                type="text"
+                className="density-toggle"
+                aria-label={comfortable ? '切换为紧凑密度' : '切换为舒适密度'}
+                aria-pressed={comfortable}
+                icon={<Icon name="density" />}
+                onClick={() => setComfortable((value) => !value)}
+              >
+                {comfortable ? '舒适' : '紧凑'}
+              </Button>
+              <Button
+                icon={<Icon name="refresh" />}
+                loading={list.isFetching}
+                onClick={() => {
+                  setRefreshFailed(false);
+                  void list.refetch();
+                }}
+              >
+                刷新列表
+              </Button>
+              <Button
+                type="primary"
+                icon={<Icon name="plus" />}
+                onClick={() => {
+                  remember();
+                  setEditor({ kind: 'create' });
+                }}
+              >
+                新增套餐
+              </Button>
+            </Space>
+          }
         />
-      )}
-      <DataTable<Plan>
-        rowKey="id"
-        columns={columns}
-        dataSource={list.data?.items ?? []}
-        loading={list.isPending}
-        refreshing={list.isFetching && !list.isPending}
-        {...(list.isError
-          ? {
-              errorMessage: '套餐列表加载失败，已有数据可能不是最新',
-              onRetry: () => {
-                void list.refetch();
-              },
-            }
-          : {})}
-        locale={{
-          emptyText: list.isPending ? (
-            '正在加载套餐…'
-          ) : list.isError ? (
-            '暂时无法获取套餐'
-          ) : (
-            <Empty
-              description={
-                query.keyword || query.status || query.billingCycle
-                  ? '没有符合条件的套餐'
-                  : '暂无套餐，点击新增套餐开始'
+        {refreshFailed && (
+          <Alert
+            role="alert"
+            type="warning"
+            title="写入已成功，但列表刷新失败。请刷新列表，不要重复提交。"
+          />
+        )}
+        <DataTable<Plan>
+          rowKey="id"
+          size={comfortable ? 'middle' : 'small'}
+          columns={columns}
+          dataSource={list.data?.items ?? []}
+          loading={list.isPending}
+          refreshing={list.isFetching && !list.isPending}
+          {...(list.isError
+            ? {
+                errorMessage: '套餐列表加载失败，已有数据可能不是最新',
+                onRetry: () => {
+                  void list.refetch();
+                },
               }
-            />
-          ),
-        }}
-        pagination={{
-          current: query.page,
-          pageSize: query.pageSize,
-          total: list.data?.total ?? 0,
-          showSizeChanger: true,
-          pageSizeOptions: [10, 20, 50, 100],
-          showTotal: (total) => `共 ${total} 个套餐`,
-        }}
-        onChange={(pagination, _filters, sorter, extra) => {
-          const sort = Array.isArray(sorter) ? sorter[0] : sorter;
-          change({
-            ...query,
-            page:
-              extra.action === 'sort' || pagination.pageSize !== query.pageSize
-                ? 1
-                : (pagination.current ?? 1),
-            pageSize: pagination.pageSize ?? 20,
-            sortOrder: sort?.order === 'ascend' ? 'asc' : 'desc',
-          });
-        }}
-      />
+            : {})}
+          locale={{
+            emptyText: list.isPending ? (
+              '正在加载套餐…'
+            ) : list.isError ? (
+              '暂时无法获取套餐'
+            ) : (
+              <Empty
+                description={
+                  query.keyword || query.status || query.billingCycle
+                    ? '没有符合条件的套餐'
+                    : '暂无套餐，点击新增套餐开始'
+                }
+              />
+            ),
+          }}
+          pagination={{
+            current: query.page,
+            pageSize: query.pageSize,
+            total: list.data?.total ?? 0,
+            showSizeChanger: true,
+            showQuickJumper: true,
+            pageSizeOptions: [10, 20, 50, 100],
+            showTotal: (total) => `共 ${total} 个套餐`,
+          }}
+          onChange={(pagination, _filters, sorter, extra) => {
+            const sort = Array.isArray(sorter) ? sorter[0] : sorter;
+            change({
+              ...query,
+              page:
+                extra.action === 'sort' ||
+                pagination.pageSize !== query.pageSize
+                  ? 1
+                  : (pagination.current ?? 1),
+              pageSize: pagination.pageSize ?? 20,
+              sortOrder: sort?.order === 'ascend' ? 'asc' : 'desc',
+            });
+          }}
+        />
+      </div>
       {editor?.kind === 'create' && (
         <PlanFormDialog onSave={save} onClose={closeEditor} />
       )}

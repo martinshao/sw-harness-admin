@@ -92,7 +92,10 @@ test('P5 filters/URL/last page and narrow layout', async ({ page }) => {
     page.locator('label').filter({ hasText: '周期筛选' }),
   ).toContainText('每年');
   await page.setViewportSize({ width: 375, height: 812 });
-  await expect(page.locator('.sidebar')).toHaveCSS('width', '0px');
+  await expect(page.locator('.sidebar')).toBeHidden();
+  await expect(
+    page.getByRole('button', { name: '打开导航菜单', exact: true }),
+  ).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,

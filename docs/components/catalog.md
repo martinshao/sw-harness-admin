@@ -15,3 +15,7 @@
 不新增无第二调用点支撑的 DetailDrawer 包装；领域详情暂直接组合 Ant Drawer。Shared 不包含状态迁移、金额、客户/套餐字段。复用证据见 [本轮验证](../../specs/SPEC-000B-crud-patterns/verification.md)。
 
 第二调用点已接入 [PlansPage](../../src/features/plans/pages/PlansPage.tsx) 与 [PlanFormDialog](../../src/features/plans/components/PlanFormDialog.tsx)。套餐生命周期和客户回归均已实际通过，七个组件的双模块调用可标记 Reused；不因此标记Stable。最终证据见主报告。
+
+## 后台视觉基础（SPEC-008）
+
+[Icon](../../src/shared/components/Icon.tsx) 为无依赖线性SVG，默认aria-hidden并允许className/style转发，以兼容Ant Menu/Button；它是视觉原语，不新增业务模式。查询区与数据区独立布局，PageHeader保持原公开输入；DataTable默认small并支持调用方受控舒适密度，SearchForm提供保留草稿的折叠。详情和业务状态仍由Feature决定。

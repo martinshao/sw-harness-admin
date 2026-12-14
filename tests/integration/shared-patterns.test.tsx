@@ -152,3 +152,24 @@ it('background refresh keeps data visible and query retry stays explicit', async
   await userEvent.click(screen.getByRole('button', { name: '重试' }));
   expect(retry).toHaveBeenCalledOnce();
 });
+it('collapsing query fields preserves an unsubmitted draft without triggering a request', async () => {
+  const submit = vi.fn();
+  stable(
+    <SearchForm onSubmit={submit}>
+      <label>
+        筛选草稿
+        <input defaultValue="保留内容" />
+      </label>
+      <button type="submit">应用</button>
+    </SearchForm>,
+  );
+  const field = screen.getByLabelText('筛选草稿');
+  await userEvent.type(field, 'ABC');
+  await userEvent.click(screen.getByRole('button', { name: '收起筛选' }));
+  expect(field.closest('fieldset')).toHaveAttribute('hidden');
+  expect(submit).not.toHaveBeenCalled();
+  await userEvent.click(screen.getByRole('button', { name: '展开筛选' }));
+  expect(field).toHaveValue('保留内容ABC');
+  await userEvent.click(screen.getByRole('button', { name: '应用' }));
+  expect(submit).toHaveBeenCalledOnce();
+});
