@@ -10,6 +10,8 @@ React / TypeScript / Vite 单应用后台；当前执行 SPEC-008 参考图驱�
 - 当前任务见 [任务入口](harness/state/active-task.md)，状态唯一来源为所属 Spec 的 tasks.md。
 - 基础工程见 [SPEC-000](specs/SPEC-000-project-foundation/spec.md)；业务规格见 [规格索引](specs/README.md)。
 
+需求入口接受一句话增量，或“模块名 + 数据模型/DDL + 搜索字段”；AI按 [create-spec](harness/skills/create-spec/SKILL.md) 自行发现上下文、推导并落盘，不要求用户填写长需求。常规约定沿用工程，仅关键业务歧义/必要联调条件集中提问；推导标注来源，不伪造后端或已确认规则。后续研发、实现及验收流程不变。
+
 ## 架构与状态
 
 App 组装 Features / Shared；App 通过 Feature 的 index 公开入口访问。Shared 不依赖 App 或 Features；Feature 不依赖 App 或其他 Feature。跨模块接口变更先记录 ADR，不绕过检查。
