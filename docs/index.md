@@ -6,6 +6,8 @@
 
 [Codex 开发实战指南 v2](engineering/codex-development-guide.md)：新模块输入模板、七项Skill用法、工单新模块完整示例、分阶段命令/产物、验收与报告、交接及质量保障体系。
 
+[Harness 使用测试与持续改进流程](engineering/harness-usage-test-guide.md)：从原始需求、基线试跑、新模块实测到问题归因、调整复验；含命令、预期产物、使用测试案例和结果模板。
+
 ## Phase 4 工程能力入口
 
 [CRUD模式](patterns/crud-feature.md) · [组件目录](components/catalog.md) · [表格](components/data-table.md) · [表单](components/form-modal.md) · [搜索](components/search-form.md) · [缓存](patterns/query-and-mutation.md) · [错误](patterns/form-errors.md) · [测试](patterns/testing-crud.md)。

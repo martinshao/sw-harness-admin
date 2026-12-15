@@ -4,6 +4,8 @@
 
 面向日常操作的 [Codex 开发实战指南 v2](docs/engineering/codex-development-guide.md) 提供七项Skill选择、新模块需求模板与工单示例、分阶段命令/产物、质量验收/报告和恢复步骤。
 
+准备实际试用并改进本体系时，使用 [Harness 使用测试与持续改进流程](docs/engineering/harness-usage-test-guide.md)：R0 基线、R1 新模块、R2 调整复验，附原始需求、命令、产物、用例与记录模板。
+
 [AGENTS.md](AGENTS.md) 为共享规则源；Claude Code 通过 [CLAUDE.md](CLAUDE.md) 的原生导入加载。按 [知识路由](docs/index.md) 读取任务上下文，执行 [开发工作流](harness/workflows/development.md)。当前状态见 [SPEC-000B](specs/SPEC-000B-crud-patterns/tasks.md)。
 
 ## 工程控制接口
